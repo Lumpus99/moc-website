@@ -1,28 +1,28 @@
 /* ══════════════════════════════════════════════════════════════════
    Mert Onur Cakiroglu · mert.it.com
-   Warm paper, near-black ink, one vermillion signal.
-   Instrument Serif (display) · Geist (text) · Geist Mono (metadata)
+   White paper, black ink, one red signal.
+   Inter Tight (display and text) · JetBrains Mono (metadata)
    ══════════════════════════════════════════════════════════════════ */
 
 :root {
-  --bg:       #F4F1EA;
-  --bg-2:     #ECE8DF;
-  --card:     #F8F6F1;
-  --ink:      #16140F;
-  --ink-2:    #4E4940;
-  --ink-3:    #7D776C;
-  --ink-4:    #B3ADA2;
-  --line:     rgba(22, 20, 15, 0.12);
-  --line-2:   rgba(22, 20, 15, 0.22);
-  --accent:   #C4441C;
-  --accent-t: #A63716;          /* accent for small text: passes AA on bg */
-  --accent-w: rgba(196, 68, 28, 0.08);
-  --field-ink: 22, 20, 15;
-  --field-acc: 196, 68, 28;
+  --bg:       #FFFFFF;
+  --bg-2:     #F4F4F4;
+  --card:     #FAFAFA;
+  --ink:      #0A0A0A;
+  --ink-2:    #444444;
+  --ink-3:    #737373;
+  --ink-4:    #ADADAD;
+  --line:     rgba(10, 10, 10, 0.12);
+  --line-2:   rgba(10, 10, 10, 0.22);
+  --accent:   #E5262B;
+  --accent-t: #C81E23;          /* accent for small text: passes AA on bg */
+  --accent-w: rgba(229, 38, 43, 0.08);
+  --field-ink: 10, 10, 10;
+  --field-acc: 229, 38, 43;
 
-  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --sans:  "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:  "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --serif: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;   /* display face */
+  --sans:  "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:  "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
   --wrap: 1200px;
   --gutter: clamp(20px, 5vw, 56px);
@@ -39,38 +39,38 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:       #0E0D0B;
-    --bg-2:     #15130F;
-    --card:     #13120F;
-    --ink:      #EDE8DD;
-    --ink-2:    #B4AD9F;
-    --ink-3:    #807A6E;
-    --ink-4:    #4E4A43;
-    --line:     rgba(237, 232, 221, 0.10);
-    --line-2:   rgba(237, 232, 221, 0.20);
-    --accent:   #F06A3C;
-    --accent-t: #F27D55;
-    --accent-w: rgba(240, 106, 60, 0.10);
-    --field-ink: 237, 232, 221;
-    --field-acc: 240, 106, 60;
+    --bg:       #0A0A0A;
+    --bg-2:     #121212;
+    --card:     #111111;
+    --ink:      #F2F2F2;
+    --ink-2:    #B5B5B5;
+    --ink-3:    #808080;
+    --ink-4:    #4A4A4A;
+    --line:     rgba(242, 242, 242, 0.10);
+    --line-2:   rgba(242, 242, 242, 0.20);
+    --accent:   #FF4D4F;
+    --accent-t: #FF6B6D;
+    --accent-w: rgba(255, 77, 79, 0.10);
+    --field-ink: 242, 242, 242;
+    --field-acc: 255, 77, 79;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg:       #0E0D0B;
-  --bg-2:     #15130F;
-  --card:     #13120F;
-  --ink:      #EDE8DD;
-  --ink-2:    #B4AD9F;
-  --ink-3:    #807A6E;
-  --ink-4:    #4E4A43;
-  --line:     rgba(237, 232, 221, 0.10);
-  --line-2:   rgba(237, 232, 221, 0.20);
-  --accent:   #F06A3C;
-  --accent-t: #F27D55;
-  --accent-w: rgba(240, 106, 60, 0.10);
-  --field-ink: 237, 232, 221;
-  --field-acc: 240, 106, 60;
+  --bg:       #0A0A0A;
+  --bg-2:     #121212;
+  --card:     #111111;
+  --ink:      #F2F2F2;
+  --ink-2:    #B5B5B5;
+  --ink-3:    #808080;
+  --ink-4:    #4A4A4A;
+  --line:     rgba(242, 242, 242, 0.10);
+  --line-2:   rgba(242, 242, 242, 0.20);
+  --accent:   #FF4D4F;
+  --accent-t: #FF6B6D;
+  --accent-w: rgba(255, 77, 79, 0.10);
+  --field-ink: 242, 242, 242;
+  --field-acc: 255, 77, 79;
   color-scheme: dark;
 }
 
@@ -183,39 +183,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--serif);
-  font-size: 21px;
-  letter-spacing: -0.01em;
+  font-family: var(--sans);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
-/* monogram: an italic serif M on an ink disc, with the accent full stop from the hero name */
-.wm-mark {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 19px;
-  line-height: 1;
-  padding: 0 1px 1px 0;
-  transition: transform 0.55s var(--spring-snappy);
-}
-.wm-mark::after {
-  content: "";
-  position: absolute;
-  right: -1px; bottom: 3px;
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 2px var(--bg);
-  transition: transform 0.55s var(--spring-snappy);
-}
-.wordmark:hover .wm-mark { transform: rotate(-8deg); }
-.wordmark:hover .wm-mark::after { transform: translate(2px, -1px) scale(1.15); }
+/* monogram: the M drawn as one motion path, ending in a red arrowhead */
+.wm-mark { display: block; width: 28px; height: 28px; overflow: visible; color: var(--ink); }
+.wm-path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linejoin: miter; }
+.wm-head { fill: var(--accent); transition: transform 0.55s var(--spring-snappy); }
+.wordmark:hover .wm-head { transform: translateY(2.5px); }
 
 .nav-links {
   display: flex;
@@ -312,15 +290,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .hero-name {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(3.6rem, min(11.5vw, 15.5vh), 10.5rem);   /* scales with height too, so short laptop screens fit */
-  line-height: 0.88;
-  letter-spacing: -0.035em;
+  font-weight: 600;
+  font-size: clamp(3.2rem, min(9.2vw, 13.5vh), 8.4rem);   /* scales with height too, so short laptop screens fit */
+  line-height: 0.92;
+  letter-spacing: -0.05em;
   margin-left: -0.04em;
 }
 .hero-name .line { display: block; overflow: hidden; padding-bottom: 0.26em; margin-bottom: -0.26em; }
 .hero-name .word { display: inline-block; }
-.hero-name .word-it { font-style: italic; letter-spacing: -0.03em; }
+.hero-name .word-it { letter-spacing: -0.05em; }
 .hero-name .word-it::after {   /* a terminal full stop, in signal */
   content: ".";
   color: var(--accent);
@@ -502,16 +480,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .sl-title {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(1.9rem, 2.8vw, 2.6rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.035em;
 }
 .section-intro {
   font-family: var(--serif);
+  font-weight: 500;
   font-size: clamp(1.6rem, 2.6vw, 2.3rem);
   line-height: 1.18;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.03em;
   max-width: 26ch;
   margin-bottom: clamp(40px, 6vh, 64px);
 }
@@ -683,8 +662,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .prose .aside {
   font-family: var(--serif);
-  font-size: 20px;
-  font-style: italic;
+  font-size: 19px;
+  font-weight: 500;
   line-height: 1.45;
   color: var(--ink);
   padding-left: 18px;
@@ -725,9 +704,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .card-v {
   font-family: var(--serif);
-  font-size: 20px;
-  line-height: 1.32;
-  letter-spacing: -0.005em;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 .elsewhere { list-style: none; }
 .elsewhere a {
@@ -778,18 +758,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .thread-text { padding: 22px 22px 24px; display: flex; flex-direction: column; flex: 1; }
 .thread-no {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 18px;
+  font-family: var(--mono);
+  font-size: 13px;
   color: var(--accent);
   margin-bottom: 4px;
 }
 .thread-title {
   font-family: var(--serif);
-  font-weight: 400;
-  font-size: 1.65rem;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  font-weight: 600;
+  font-size: 1.5rem;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   margin-bottom: 12px;
 }
 .thread-text > p:not([class]) { font-size: 15px; line-height: 1.62; color: var(--ink-2); }
@@ -908,9 +887,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .year-group.is-empty { display: none; }
 .year {
   font-family: var(--serif);
-  font-weight: 400;
-  font-style: italic;
-  font-size: 1.5rem;
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
   color: var(--ink-3);
   padding-bottom: 10px;
   border-bottom: 1px solid var(--line-2);
@@ -950,8 +929,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .venue.is-pub { color: var(--ink); border-color: var(--ink-3); }
 .venue.is-acc { color: #fff; background: var(--accent); border-color: var(--accent); }
-:root[data-theme="dark"] .venue.is-acc { color: #140B07; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .venue.is-acc { color: #140B07; } }
+:root[data-theme="dark"] .venue.is-acc { color: #0A0A0A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .venue.is-acc { color: #0A0A0A; } }
 .venue-note { font-size: 12px; color: var(--ink-3); }
 
 .pub-title {
@@ -976,7 +955,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .pub-gloss {
   margin-top: 10px;
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.4;
   color: var(--ink-2);
   max-width: 64ch;
@@ -1070,15 +1049,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .footer-big {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4.4vw, 3.8rem);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 4vw, 3.4rem);
   line-height: 1.08;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.045em;
   max-width: 22ch;
 }
 .footer-mail {
   display: inline-block;
   margin-top: 0.25em;
-  font-style: italic;
   color: var(--accent);
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 2px;

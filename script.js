@@ -165,7 +165,7 @@
     var mx, my;                                   // motion component per macroblock
     var colS, colC, colM_S, colM_C, rowS, rowC, rowM_S, rowM_C, ccx, ccy;
     var bufF, bufM, bufH, bufLen;                 // segment buffers: x0,y0,x1,y1(,len)
-    var inkRGB = '22,20,15', accRGB = '196,68,28';
+    var inkRGB = '10,10,10', accRGB = '229,38,43';
     var running = false, visible = true, raf = 0;
     var frame = 0, t0 = performance.now(), lastDraw = 0, heroTop = 0;
     var pointer = { x: 0, y: 0, last: -1e9, has: false };
