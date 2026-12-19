@@ -310,8 +310,8 @@
 
       ctx.clearRect(0, 0, W, H);
       strokeLines(bufF, nf, 'rgba(' + inkRGB + ',0.24)', 1);
-      strokeLines(bufM, nm, 'rgba(' + inkRGB + ',0.42)', 1.15);
-      strokeHeads(bufH, nh, 'rgba(' + accRGB + ',0.9)', 1.5);
+      fillDarts(bufM, nm, 4, 'rgba(' + inkRGB + ',0.5)', 3.6, 1.9, 0.75);
+      fillDarts(bufH, nh, 5, 'rgba(' + accRGB + ',0.92)', 6.5, 3.4, 1.25);
 
       // readout: a GOP of 48 frames, I then P (counted in 60 fps frames)
       frame += step;
@@ -373,6 +373,30 @@
       ctx.beginPath();
       for (var p = 0; p < len; p += 4) { ctx.moveTo(b[p], b[p + 1]); ctx.lineTo(b[p + 2], b[p + 3]); }
       ctx.stroke();
+    }
+    // Arrows as darts: the shaft grows from a point at the tail, then a swept-back head.
+    // Constant-width strokes at smoothly varying angles read as hair; tapered darts read as directions.
+    function fillDarts(b, len, stride, color, headL, headW, neckW) {
+      if (!len) return;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      for (var p = 0; p < len; p += stride) {
+        var x0 = b[p], y0 = b[p + 1], x1 = b[p + 2], y1 = b[p + 3];
+        var dx = x1 - x0, dy = y1 - y0, l = Math.sqrt(dx * dx + dy * dy);
+        if (l < 0.5) continue;
+        var ux = dx / l, uy = dy / l, px = -uy, py = ux;
+        var hl = Math.min(headL, l * 0.5), hw = Math.min(headW, hl * 0.62), nw = Math.min(neckW, hw * 0.45);
+        var bx = x1 - ux * hl, by = y1 - uy * hl;                 // back corners of the head
+        var nx = x1 - ux * hl * 0.6, ny = y1 - uy * hl * 0.6;     // notch, where the shaft meets the head
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(nx + px * nw, ny + py * nw);
+        ctx.lineTo(bx + px * hw, by + py * hw);
+        ctx.lineTo(x1, y1);
+        ctx.lineTo(bx - px * hw, by - py * hw);
+        ctx.lineTo(nx - px * nw, ny - py * nw);
+        ctx.closePath();
+      }
+      ctx.fill();
     }
     function strokeHeads(b, len, color, width) {
       if (!len) return;
