@@ -304,12 +304,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-inner { position: relative; }
 
 .eyebrow {
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: clamp(18px, 3vh, 30px);
+  font-family: var(--sans);
+  font-size: clamp(15px, 1.25vw, 17px);
+  font-weight: 450;
+  color: var(--ink-2);
+  margin-bottom: clamp(16px, 2.6vh, 26px);
 }
 .hero-name {
   font-family: var(--serif);
