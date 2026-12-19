@@ -3,3 +3,7 @@
 
 # Editor / local tooling
 .claude/
+
+# Private resume copies (contain a phone number)
+Mert_Onur_Cakiroglu_Resume*.pdf
+*-private.pdf

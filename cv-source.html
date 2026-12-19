@@ -7,7 +7,7 @@
 <meta name="description" content="Resume of Mert Onur Cakiroglu: computer vision, AI-generated video detection, evaluation of ML systems."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Serif&display=swap" rel="stylesheet"/>
 <!--
   Render:
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer
@@ -24,42 +24,43 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body {
-    font-family: "Geist", "Helvetica Neue", Arial, sans-serif;
-    font-size: 9.3pt;
-    line-height: 1.34;
+    font-family: "Lato", "Helvetica Neue", Arial, sans-serif;   /* static font: embeds as TrueType, which every parser reads */
+    font-size: 10pt;
+    line-height: 1.3;
     color: var(--ink);
     font-variant-ligatures: none;           /* keeps "fi", "ff" etc. as real letters for ATS parsers */
     font-feature-settings: "liga" 0, "clig" 0;
   }
   a { color: inherit; text-decoration: none; }
-  b, strong { font-weight: 600; }
+  b, strong { font-weight: 700; }
 
   /* header */
   header { text-align: center; margin-bottom: 9px; }
   h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 27pt; line-height: 1; letter-spacing: -0.01em; }
   .headline { margin-top: 4px; font-size: 10pt; color: var(--ink-2); }
-  .contact { margin-top: 4px; font-size: 8.6pt; color: var(--ink-2); }
+  .contact { margin-top: 3px; font-size: 9.2pt; line-height: 1.4; color: var(--ink-2); }
+  .contact .item { white-space: nowrap; }
   .contact a { color: var(--ink); }
   .contact .sep { color: var(--rule); margin: 0 4px; }
 
-  .summary { font-size: 9.5pt; line-height: 1.45; margin-bottom: 2px; }
+  .summary { line-height: 1.4; margin-bottom: 2px; }
 
   /* sections */
   section { margin-top: 10px; }
   h2 {
-    font-size: 9pt; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    font-size: 10pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
     border-bottom: 0.9px solid var(--ink); padding-bottom: 2px; margin-bottom: 5px;
     break-after: avoid;
   }
   .entry { margin-top: 6px; break-inside: avoid-page; }
   .entry:first-of-type { margin-top: 0; }
   .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-  .line .org { font-weight: 600; }
+  .line .org { font-weight: 700; }
   .line .date { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
   .line.sub { color: var(--ink-2); }
   .line.sub .role { font-style: italic; }
   .line.sub .place { white-space: nowrap; }
-  .group { margin-top: 3px; font-size: 8.6pt; font-weight: 600; color: var(--ink-2); letter-spacing: 0.02em; }
+  .group { margin-top: 3px; font-weight: 700; font-style: italic; color: var(--ink-2); }
   ul { margin: 2px 0 0 13px; }
   li { padding-left: 2px; margin-top: 1.6px; }
   li::marker { color: var(--ink-3); }
@@ -67,16 +68,16 @@
 
   /* skills */
   .skills p { display: flex; gap: 6px; margin-top: 2px; }
-  .skills p b { flex: none; width: 1.55in; }
+  .skills p b { flex: none; width: 1.45in; }
 
   /* publications */
-  .pubs h3 { font-size: 8.7pt; font-weight: 600; color: var(--ink-2); margin: 6px 0 2px; break-after: avoid; }
-  .pub { display: flex; gap: 6px; margin-top: 1.8px; break-inside: avoid; font-size: 8.6pt; line-height: 1.3; }
+  .pubs h3 { font-size: 9.2pt; font-weight: 700; color: var(--ink-2); margin: 6px 0 2px; break-after: avoid; }
+  .pub { display: flex; gap: 6px; margin-top: 1.8px; break-inside: avoid; font-size: 9pt; line-height: 1.27; }
   .pub .no { flex: none; width: 0.3in; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-  .pub .me { font-weight: 600; }
-  .pub .t { font-weight: 500; }
+  .pub .me { font-weight: 700; }
+  .pub .t { font-weight: 400; }
   .pub .v { font-style: italic; }
-  .pub .badge { font-weight: 650; color: var(--accent); }
+  .pub .badge { font-weight: 700; color: var(--accent); }
   .meta { color: var(--ink-3); }
 
 </style>
@@ -85,16 +86,28 @@
 
 <header>
   <h1>Mert Onur Cakiroglu</h1>
-  <p class="headline">Ph.D. Student in Computer Science, Indiana University Bloomington · Computer Vision and Machine Learning</p>
+  <p class="headline">Ph.D. Student in Computer Science, Indiana University · Computer Vision, Video Understanding, Multimodal Models</p>
   <p class="contact">
-    Bloomington, IN<span class="sep">|</span><a href="mailto:meocakir@iu.edu">meocakir@iu.edu</a><span class="sep">|</span><a href="https://mert.it.com">mert.it.com</a><span class="sep">|</span><a href="https://github.com/Lumpus99">github.com/Lumpus99</a><span class="sep">|</span><a href="https://www.linkedin.com/in/mert-onur-cakiroglu">linkedin.com/in/mert-onur-cakiroglu</a><span class="sep">|</span><a href="https://scholar.google.com/citations?user=nwuqlpEAAAAJ">Scholar</a>
+    <span class="item">Bloomington, IN</span><span class="sep">|</span><span id="phone" class="item"></span><a class="item" href="mailto:meocakir@iu.edu">meocakir@iu.edu</a><span class="sep">|</span><a class="item" href="https://mert.it.com">mert.it.com</a><br/><a class="item" href="https://github.com/Lumpus99">github.com/Lumpus99</a><span class="sep">|</span><a class="item" href="https://www.linkedin.com/in/mert-onur-cakiroglu">linkedin.com/in/mert-onur-cakiroglu</a><span class="sep">|</span><a class="item" href="https://scholar.google.com/citations?user=nwuqlpEAAAAJ">Google Scholar</a>
   </p>
 </header>
+<script>
+  /* Private copies only: make-private-cv.sh passes the phone number in the URL fragment,
+     so it never lives in this public file. */
+  (function () {
+    var m = /(?:^#|&)phone=([^&]+)/.exec(location.hash);
+    if (!m) return;
+    var p = decodeURIComponent(m[1]), el = document.getElementById('phone');
+    el.innerHTML = '<a></a><span class="sep">|</span>';
+    el.firstChild.textContent = p;
+    el.firstChild.href = 'tel:' + p.replace(/[^+0-9]/g, '');
+  })();
+</script>
 
-<p class="summary">Computer vision researcher working on efficient and robust detection of AI-generated and forged
-  video, and on evaluation methods that separate real model gains from sampling noise and dataset bias. First author
-  of 16 of 17 papers, including <b>ICLR 2027</b> and <b>AAAI 2027</b>, with open-source code for every project.
-  Two years of production software engineering before the Ph.D.</p>
+<p class="summary">Computer vision researcher working on detection of AI-generated and deepfake video, video understanding,
+  and evaluation of multimodal vision-language models. First author of 16 of 17 papers, including <b>ICLR 2027</b> and
+  <b>AAAI 2027</b>. Builds benchmarks and curated datasets, trains models in PyTorch on multi-GPU HPC clusters, and
+  releases open-source code for every project. Two years as a full-stack engineer on production software before the Ph.D.</p>
 
 <section>
   <h2>Education</h2>
@@ -113,40 +126,36 @@
   <div class="entry">
     <div class="line"><span class="org">Kurban Intelligence Lab, Indiana University</span><span class="date">2023 – Present</span></div>
     <div class="line sub"><span class="role">Graduate Researcher</span><span class="place">Bloomington, IN</span></div>
-    <p class="group">Detection of AI-generated video</p>
+    <p class="group">AI-generated and deepfake video detection</p>
     <ul>
-      <li>Built a streaming detector that scores AI-generated video from the motion vectors already stored in the
-        compressed file, using <b>five orders of magnitude less compute</b> than a pixel-based CNN on a CPU, with an
-        anytime-valid false-positive guarantee; deferring 15% of clips raises accuracy from 0.75 to 0.78 at 7× less
-        compute (<b>AAAI 2027</b>).</li>
-      <li>Created CivicBench, an adversarial benchmark of political video (10,800 clips from eight open generators plus 2,632 real), and
-        designed Tau-Anchor, which reaches <b>0.941 AUC versus at most 0.781</b> for published detectors and keeps
-        0.668 of fakes flagged under attack versus at most 0.289.</li>
-      <li>Showed that a widely used benchmark can be solved without looking at pixels (frame-type counts alone reach
-        <b>AUC 0.999</b> on GenVidBench) and released VidAudit, an open-source toolkit and fix for this source leakage.</li>
-      <li>Found that standard gradient robustness evaluations give false assurance (<b>50% of flagged clips reported
-        robust, 0% under our attacks</b>) and designed a test of about 330 queries per clip that flags such
-        evaluations before deployment.</li>
-      <li>Fused compressed-domain motion vectors with RGB features, reaching <b>99.0% real-versus-generated
-        accuracy</b> with I3D on GenVidBench.</li>
+      <li>Built a streaming detector that reads motion vectors straight from the compressed video bitstream, using
+        <b>five orders of magnitude less compute</b> than a pixel CNN, on CPU, with an anytime-valid false-positive
+        guarantee (<b>AAAI 2027</b>).</li>
+      <li>Created CivicBench, a political deepfake benchmark (10,800 clips from eight open-source video generators,
+        2,632 curated real clips); our adversarially trained detector reaches <b>0.941 AUC vs. at most 0.781</b> for prior ones.</li>
+      <li>Showed that video-detection benchmarks leak where their real clips came from (frame-type counts alone reach
+        <b>0.999 AUC</b> on GenVidBench) and released VidAudit, an open-source auditing toolkit and fix.</li>
+      <li>Showed that gradient-based robustness evaluations of motion-vector detectors give false assurance (<b>50% of
+        flagged clips reported robust, 0% under our attacks</b>) and designed a test that catches this before deployment.</li>
+      <li>Fused codec motion vectors with RGB in ResNet, I3D, and TSN video models: <b>99.0% real-vs-generated accuracy</b> (I3D).</li>
     </ul>
-    <p class="group">Evaluation of vision-language models</p>
+    <p class="group">Multimodal vision-language models and generative models</p>
     <ul>
-      <li>Developed permutation tests for multi-policy routing: across five training seeds of a 7B vision-language
-        model, sampling noise alone reproduces <b>0.096 of an estimated 0.113 oracle gap</b>, showing when a router is
-        not worth building (<b>ICLR 2027</b>).</li>
-      <li>Built AliasForge, which certifies when two images with opposite answers become bit-identical after
-        vision-language preprocessing; resolved all 20 screened resize configurations across three architectures.</li>
-      <li>Co-developed LGQ, a collapse-free image tokenizer with the best reconstruction FID on ImageNet 256 at
-        K = 16,384 and <b>100% codebook utilization</b> up to K = 65,536.</li>
+      <li>Developed statistical tests for routing between post-trained 7B vision-language model policies: sampling
+        noise alone reproduces <b>0.096 of a 0.113 oracle gap</b>, showing when a router is not worth building
+        (<b>ICLR 2027</b>).</li>
+      <li>Built AliasForge, which certifies when images with opposite answers become bit-identical after VLM
+        preprocessing; resolved all 20 screened resize configurations and built certified pairs on three architectures.</li>
+      <li>Co-developed LGQ, an image tokenizer for generative models with the best reconstruction FID on ImageNet among
+        compared quantizers and <b>100% codebook utilization</b>, also leading in MaskGIT class-conditional generation.</li>
     </ul>
     <p class="group">Time-series forecasting</p>
     <ul>
-      <li>Introduced de Bruijn graph representations for forecasting; with Sidra Medicine clinicians, forecast
-        pediatric hypoglycemia about <b>30 minutes ahead</b> (<i>Nature Scientific Reports</i>), and improved
-        load-forecasting models on a Texas 2,000-bus grid model (<i>IEEE OAJPE</i>, <i>IEEE Access</i>, ICML 2025 Workshop).</li>
-      <li>Showed that a repeat-last-period control beats six standard backbones on 4 of 7 benchmarks by <b>8% to 44%
-        of MSE</b> at short windows, explaining when retrieval helps forecasting.</li>
+      <li>Introduced de Bruijn graph representations for forecasting; with Sidra Medicine clinicians, predicted pediatric
+        hypoglycemia <b>about 30 minutes ahead</b> (<i>Nature Scientific Reports</i>); applied to power-grid load
+        forecasting (<i>IEEE Access</i>, <i>IEEE OAJPE</i>, ICML 2025 workshop).</li>
+      <li>Showed that a repeat-last-period baseline beats six standard forecasting backbones on 4 of 7 benchmarks by
+        <b>8% to 44% MSE</b>, explaining when retrieval helps.</li>
     </ul>
   </div>
 
@@ -154,8 +163,7 @@
     <div class="line"><span class="org">Texas A&amp;M University at Qatar</span><span class="date">2024</span></div>
     <div class="line sub"><span class="role">Research Associate</span><span class="place">Doha, Qatar</span></div>
     <ul>
-      <li>Researched self-supervised and federated video learning in the compressed domain to preserve privacy and
-        reduce communication overhead.</li>
+      <li>Researched self-supervised and federated video learning in the compressed domain for privacy and lower bandwidth.</li>
     </ul>
   </div>
 
@@ -180,17 +188,17 @@
 
 <section class="skills">
   <h2>Skills</h2>
-  <p><b>Machine learning</b><span>PyTorch; video forensics; compressed-domain video (H.264/HEVC motion vectors);
-    vision-language models; adversarial robustness; self-supervised and federated learning; image tokenization;
-    time-series forecasting; graph representations</span></p>
-  <p><b>Evaluation and statistics</b><span>Benchmark auditing; permutation and paired tests; calibration and
-    anytime-valid decision rules; robustness evaluation</span></p>
-  <p><b>Software</b><span>Python, Java, SQL (PL/SQL), JavaScript (React), Spring Boot, MongoDB, Linux, Git</span></p>
+  <p><b>Research areas</b><span>Computer vision; video understanding; deepfake and AI-generated video detection;
+    multimodal vision-language models (VLMs); generative models; benchmarks, evaluation, and dataset curation;
+    compressed-domain video (H.264/HEVC); time-series forecasting</span></p>
+  <p><b>ML tools</b><span>Python, PyTorch, multi-GPU training, Slurm HPC clusters, Hugging Face, FFmpeg/PyAV, OpenCV,
+    NumPy, SciPy</span></p>
+  <p><b>Software</b><span>Java, SQL (PL/SQL), JavaScript (React), Spring Boot, MongoDB, Git, Linux</span></p>
 </section>
 
 <section class="pubs">
   <h2>Publications</h2>
-  <p class="note">17 papers, first author on 16. Code for each at github.com/KurbanIntelligenceLab.</p>
+  <p class="note">17 papers, first author on 16. Open-source code for each at github.com/KurbanIntelligenceLab.</p>
 
   <h3>Conference papers</h3>
   <div class="pub"><span class="no">[1]</span><span><span class="me">M. O. Cakiroglu</span>, M. M. Dalkilic, H. Kurban. <span class="t">Oracle Gaps in Reliability Coverage: Sampling Noise or Policy Specialization?</span> <span class="v">International Conference on Learning Representations</span> (<span class="badge">ICLR 2027</span>), accepted.</span></div>
