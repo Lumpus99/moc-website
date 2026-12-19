@@ -2,428 +2,219 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>Mert Onur Cakiroglu · Curriculum Vitae</title>
+<title>Mert Onur Cakiroglu, Resume</title>
+<meta name="author" content="Mert Onur Cakiroglu"/>
+<meta name="description" content="Resume of Mert Onur Cakiroglu: computer vision, AI-generated video detection, evaluation of ML systems."/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif&display=swap" rel="stylesheet"/>
+<!--
+  Render:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-pdf-header-footer
+    --virtual-time-budget=15000 --print-to-pdf=MertResume.pdf "file://$PWD/cv-source.html"
+
+  Built for recruiters and applicant-tracking systems (ATS):
+  · one column, standard section names, reverse-chronological, dates on the right of each role
+  · every fact in the body text (ATS often skip page headers/footers), real selectable text, no ligatures
+  · bullets lead with a verb and end with a measured result; numbers are quoted from the papers
+-->
 <style>
-  :root {
-    --paper: #F7F3EB;
-    --ink: #1E1A15;
-    --ink-muted: #5C554B;
-    --ink-hairline: rgba(30, 26, 21, 0.18);
-    --rubric: #B5311D;
-    --rubric-small: #8F2B15;
-  }
+  :root { --ink: #111111; --ink-2: #3D3D3D; --ink-3: #6B6B6B; --rule: #C9C9C9; --accent: #8E2C0E; }
+  @page { size: letter; margin: 0.5in 0.6in 0.5in; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { background: #888; }
-  @page { size: letter; margin: 0; }
-
-  .page {
-    width: 8.5in;
-    height: 11in;
-    background: var(--paper);
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Geist", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.3pt;
+    line-height: 1.34;
     color: var(--ink);
-    padding: 0.55in 0.7in 0.5in;
-    page-break-after: always;
-    position: relative;
-    overflow: hidden;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    font-family: "Newsreader", Georgia, serif;
-    font-optical-sizing: auto;
-    font-size: 9.4pt;
-    line-height: 1.45;
+    font-variant-ligatures: none;           /* keeps "fi", "ff" etc. as real letters for ATS parsers */
+    font-feature-settings: "liga" 0, "clig" 0;
   }
+  a { color: inherit; text-decoration: none; }
+  b, strong { font-weight: 600; }
 
-  .mono { font-family: "Fragment Mono", monospace; }
+  /* header */
+  header { text-align: center; margin-bottom: 9px; }
+  h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 27pt; line-height: 1; letter-spacing: -0.01em; }
+  .headline { margin-top: 4px; font-size: 10pt; color: var(--ink-2); }
+  .contact { margin-top: 4px; font-size: 8.6pt; color: var(--ink-2); }
+  .contact a { color: var(--ink); }
+  .contact .sep { color: var(--rule); margin: 0 4px; }
 
-  /* running head */
-  .running-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-family: "Fragment Mono", monospace;
-    font-size: 6.8pt;
-    letter-spacing: 0.09em;
-    margin-bottom: 5px;
-  }
-  .running-head .rh-mid { color: var(--ink-muted); }
-  .double-rule { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); height: 4px; margin-bottom: 14px; }
-
-  /* masthead */
-  .kicker {
-    font-family: "Fragment Mono", monospace;
-    font-size: 7.2pt;
-    letter-spacing: 0.13em;
-    color: var(--rubric-small);
-    margin-bottom: 8px;
-  }
-  h1 {
-    font-family: "Fraunces", serif;
-    font-variation-settings: "opsz" 144;
-    font-weight: 600;
-    font-size: 26pt;
-    line-height: 1;
-    letter-spacing: -0.015em;
-    margin-bottom: 6px;
-  }
-  h1 .period { color: var(--rubric); }
-  .contact {
-    font-family: "Fragment Mono", monospace;
-    font-size: 7pt;
-    letter-spacing: 0.03em;
-    color: var(--ink-muted);
-    margin-bottom: 11px;
-  }
-  .contact b { color: var(--ink); font-weight: 400; }
-
-  .abstract {
-    font-size: 9.8pt;
-    max-width: 6.5in;
-    margin-bottom: 5px;
-  }
-  .abstract strong { font-weight: 600; }
-  .index-terms {
-    font-family: "Fragment Mono", monospace;
-    font-size: 6.9pt;
-    line-height: 1.55;
-    color: var(--ink-muted);
-    max-width: 6.6in;
-    margin-bottom: 12px;
-  }
-  .index-terms b { color: var(--ink); font-weight: 400; }
+  .summary { font-size: 9.5pt; line-height: 1.45; margin-bottom: 2px; }
 
   /* sections */
-  .sec { margin-bottom: 10px; }
-  .sec-label {
-    font-family: "Fragment Mono", monospace;
-    font-size: 7.4pt;
-    letter-spacing: 0.14em;
-    color: var(--rubric-small);
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 3px;
-    margin-bottom: 8px;
+  section { margin-top: 10px; }
+  h2 {
+    font-size: 9pt; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+    border-bottom: 0.9px solid var(--ink); padding-bottom: 2px; margin-bottom: 5px;
+    break-after: avoid;
   }
-  .sub-label {
-    font-family: "Fraunces", serif;
-    font-variation-settings: "opsz" 30;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 10pt;
-    margin: 6px 0 4px;
-  }
+  .entry { margin-top: 6px; break-inside: avoid-page; }
+  .entry:first-of-type { margin-top: 0; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .line .org { font-weight: 600; }
+  .line .date { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .line.sub { color: var(--ink-2); }
+  .line.sub .role { font-style: italic; }
+  .line.sub .place { white-space: nowrap; }
+  .group { margin-top: 3px; font-size: 8.6pt; font-weight: 600; color: var(--ink-2); letter-spacing: 0.02em; }
+  ul { margin: 2px 0 0 13px; }
+  li { padding-left: 2px; margin-top: 1.6px; }
+  li::marker { color: var(--ink-3); }
+  .note { color: var(--ink-2); }
 
-  /* record rows */
-  .row { display: flex; gap: 14px; padding: 3px 0; }
-  .row + .row { border-top: 1px solid var(--ink-hairline); }
-  .row dt {
-    font-family: "Fragment Mono", monospace;
-    font-size: 7pt;
-    color: var(--ink-muted);
-    flex: 0 0 0.72in;
-    padding-top: 2px;
-  }
-  .row dd { flex: 1; }
-  .row dd b { font-weight: 600; }
-  .note { color: var(--ink-muted); font-style: italic; font-size: 9pt; }
+  /* skills */
+  .skills p { display: flex; gap: 6px; margin-top: 2px; }
+  .skills p b { flex: none; width: 1.55in; }
 
-  /* citations */
-  .cite {
-    display: flex;
-    gap: 8px;
-    padding: 2.5px 0;
-  }
-  .cite .no {
-    font-family: "Fragment Mono", monospace;
-    font-size: 7.4pt;
-    color: var(--rubric);
-    flex: 0 0 0.26in;
-    padding-top: 1.5px;
-  }
-  .cite .body { flex: 1; }
-  .cite .t { font-weight: 600; }
-  .cite .v { font-style: italic; }
-  .cite b.self { font-weight: 600; }
-  .cite .meta {
-    font-family: "Fragment Mono", monospace;
-    font-size: 6.6pt;
-    letter-spacing: 0.02em;
-    color: var(--ink-muted);
-  }
-  .cite .meta .tag { color: var(--rubric-small); }
+  /* publications */
+  .pubs h3 { font-size: 8.7pt; font-weight: 600; color: var(--ink-2); margin: 6px 0 2px; break-after: avoid; }
+  .pub { display: flex; gap: 6px; margin-top: 1.8px; break-inside: avoid; font-size: 8.6pt; line-height: 1.3; }
+  .pub .no { flex: none; width: 0.3in; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .pub .me { font-weight: 600; }
+  .pub .t { font-weight: 500; }
+  .pub .v { font-style: italic; }
+  .pub .badge { font-weight: 650; color: var(--accent); }
+  .meta { color: var(--ink-3); }
 
-  .two-col { display: flex; gap: 0.32in; }
-  .two-col > div { flex: 1; }
-
-  .fine {
-    font-family: "Fragment Mono", monospace;
-    font-size: 6.6pt;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
-  }
-
-  .page-foot {
-    position: absolute;
-    left: 0.7in; right: 0.7in; bottom: 0.34in;
-    border-top: 1px solid var(--ink-hairline);
-    padding-top: 5px;
-    display: flex;
-    justify-content: space-between;
-    font-family: "Fragment Mono", monospace;
-    font-size: 6.4pt;
-    letter-spacing: 0.09em;
-    color: var(--ink-muted);
-  }
 </style>
 </head>
 <body>
 
-<!-- ══════════════ PAGE 1 ══════════════ -->
-<div class="page">
-  <div class="running-head">
-    <span>CAKIROGLU,&nbsp;M.&nbsp;O.</span>
-    <span class="rh-mid">CURRICULUM&nbsp;VITAE</span>
-    <span>JULY&nbsp;2026</span>
-  </div>
-  <div class="double-rule"></div>
-
-  <p class="kicker">DOCTORAL&nbsp;RESEARCHER&nbsp;·&nbsp;COMPUTER&nbsp;SCIENCE</p>
-  <h1>Mert Onur Cakiroglu<span class="period">.</span></h1>
+<header>
+  <h1>Mert Onur Cakiroglu</h1>
+  <p class="headline">Ph.D. Student in Computer Science, Indiana University Bloomington · Computer Vision and Machine Learning</p>
   <p class="contact">
-    <b>meocakir@iu.edu</b> · mert.it.com · Bloomington,&nbsp;IN<br/>
-    github.com/Lumpus99 · linkedin.com/in/mert-onur-cakiroglu · ORCID&nbsp;0009-0001-0798-1361
+    Bloomington, IN<span class="sep">|</span><a href="mailto:meocakir@iu.edu">meocakir@iu.edu</a><span class="sep">|</span><a href="https://mert.it.com">mert.it.com</a><span class="sep">|</span><a href="https://github.com/Lumpus99">github.com/Lumpus99</a><span class="sep">|</span><a href="https://www.linkedin.com/in/mert-onur-cakiroglu">linkedin.com/in/mert-onur-cakiroglu</a><span class="sep">|</span><a href="https://scholar.google.com/citations?user=nwuqlpEAAAAJ">Scholar</a>
   </p>
+</header>
 
-  <p class="abstract"><strong>Abstract:</strong> I teach machines to read the structure hidden in sequences. My
-    research turns video, electricity grids, glucose traces, and proteins into symbolic graphs (de Bruijn graphs,
-    borrowed from genomics) so that neural models can reason over them. Eleven works spanning <i>Scientific
-    Reports</i>, <i>IEEE Access</i>, <i>Machine Learning: Science and Technology</i>, <i>IEEE OAJPE</i>, and an
-    ICML 2025 workshop; first author on ten.</p>
-  <p class="index-terms"><b>Index&nbsp;Terms:</b> de Bruijn graphs · video understanding · time-series forecasting ·
-    self-supervised &amp; federated learning · graph neural networks · representation learning · reinforcement
-    learning · PyTorch</p>
+<p class="summary">Computer vision researcher working on efficient and robust detection of AI-generated and forged
+  video, and on evaluation methods that separate real model gains from sampling noise and dataset bias. First author
+  of 16 of 17 papers, including <b>ICLR 2027</b> and <b>AAAI 2027</b>, with open-source code for every project.
+  Two years of production software engineering before the Ph.D.</p>
 
-  <div class="sec">
-    <p class="sec-label">EDUCATION</p>
-    <dl>
-      <div class="row">
-        <dt>2023–</dt>
-        <dd><b>Ph.D., Computer Science</b> · Indiana University Bloomington, Luddy School of Informatics, Computing,
-          and Engineering<br/><span class="note">Advisor: Prof. Mehmet M. Dalkilic · Co-advisor: Dr. Hasan
-          Kurban</span></dd>
-      </div>
-      <div class="row">
-        <dt>2017–21</dt>
-        <dd><b>B.S., Computer Science</b> · TOBB University of Economics and Technology, Ankara</dd>
-      </div>
-    </dl>
+<section>
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="line"><span><span class="org">Indiana University Bloomington</span>, Ph.D. in Computer Science</span><span class="date">2023 – Expected 2028</span></div>
+    <div class="note">Advisors: Mehmet M. Dalkilic and Hasan Kurban · Luddy Doctoral Associate Instructor Fellowship (2023)</div>
+  </div>
+  <div class="entry">
+    <div class="line"><span><span class="org">TOBB University of Economics and Technology</span>, B.S. in Computer Science, Ankara, Türkiye</span><span class="date">2017 – 2021</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Experience</h2>
+
+  <div class="entry">
+    <div class="line"><span class="org">Kurban Intelligence Lab, Indiana University</span><span class="date">2023 – Present</span></div>
+    <div class="line sub"><span class="role">Graduate Researcher</span><span class="place">Bloomington, IN</span></div>
+    <p class="group">Detection of AI-generated video</p>
+    <ul>
+      <li>Built a streaming detector that scores AI-generated video from the motion vectors already stored in the
+        compressed file, using <b>five orders of magnitude less compute</b> than a pixel-based CNN on a CPU, with an
+        anytime-valid false-positive guarantee; deferring 15% of clips raises accuracy from 0.75 to 0.78 at 7× less
+        compute (<b>AAAI 2027</b>).</li>
+      <li>Created CivicBench, an adversarial benchmark of 13,432 political-video clips from eight open generators, and
+        designed Tau-Anchor, which reaches <b>0.941 AUC versus at most 0.781</b> for published detectors and keeps
+        0.668 of fakes flagged under attack versus at most 0.289.</li>
+      <li>Showed that a widely used benchmark can be solved without looking at pixels (frame-type counts alone reach
+        <b>AUC 0.999</b> on GenVidBench) and released VidAudit, an open-source toolkit and fix for this source leakage.</li>
+      <li>Found that standard gradient robustness evaluations give false assurance (<b>50% of flagged clips reported
+        robust, 0% under our attacks</b>) and designed a test of about 330 queries per clip that flags such
+        evaluations before deployment.</li>
+      <li>Fused compressed-domain motion vectors with RGB features, reaching <b>99.0% real-versus-generated
+        accuracy</b> with I3D on GenVidBench.</li>
+    </ul>
+    <p class="group">Evaluation of vision-language models</p>
+    <ul>
+      <li>Developed permutation tests for multi-policy routing: across five training seeds of a 7B vision-language
+        model, sampling noise alone reproduces <b>0.096 of an estimated 0.113 oracle gap</b>, showing when a router is
+        not worth building (<b>ICLR 2027</b>).</li>
+      <li>Built AliasForge, which certifies when two images with opposite answers become bit-identical after
+        vision-language preprocessing; resolved all 20 screened resize configurations across three architectures.</li>
+      <li>Co-developed LGQ, a collapse-free image tokenizer with the best reconstruction FID on ImageNet 256 at
+        K = 16,384 and <b>100% codebook utilization</b> up to K = 65,536.</li>
+    </ul>
+    <p class="group">Time-series forecasting</p>
+    <ul>
+      <li>Introduced de Bruijn graph representations for forecasting; with Sidra Medicine clinicians, forecast
+        pediatric hypoglycemia about <b>30 minutes ahead</b> (<i>Nature Scientific Reports</i>), and improved
+        load-forecasting models on a Texas 2,000-bus grid model (<i>IEEE OAJPE</i>, <i>IEEE Access</i>, ICML 2025 Workshop).</li>
+      <li>Showed that a repeat-last-period control beats six standard backbones on 4 of 7 benchmarks by <b>8% to 44%
+        of MSE</b> at short windows, explaining when retrieval helps forecasting.</li>
+    </ul>
   </div>
 
-  <div class="sec">
-    <p class="sec-label">PUBLICATIONS</p>
-
-    <p class="sub-label">Peer-Reviewed Journals</p>
-
-    <div class="cite">
-      <span class="no">[1]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, I. B. Altun, S. R. Fahim, H. Kurban, M. Dalkilic,
-        R. Atat, A. Takiddin, E. Serpedin. <span class="t">An Extended Frequency-Improved Legendre Memory Model for
-        Enhanced Long-Term Electricity Load Forecasting.</span> <span class="v">IEEE Open Access Journal of Power
-        and Energy</span>, 12, 691–701, 2025.<br/>
-        <span class="meta">DOI&nbsp;10.1109/OAJPE.2025.3615513</span></div>
-    </div>
-
-    <div class="cite">
-      <span class="no">[2]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, H. Kurban, E. Buxton, M. Dalkilic.
-        <span class="t">A Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting
-        Using TimesNet.</span> <span class="v">IEEE Access</span>, 13, 123182–123198, 2025.<br/>
-        <span class="meta">DOI&nbsp;10.1109/ACCESS.2025.3588507 · CODE&nbsp;github.com/KurbanIntelligenceLab/dBGTime-Series-Library</span></div>
-    </div>
-
-    <div class="cite">
-      <span class="no">[3]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, H. Kurban, L. Aljihmani, K. Qaraqe, G. Petrovski,
-        M. M. Dalkilic. <span class="t">A Reinforcement Learning Approach to Effective Forecasting of Pediatric
-        Hypoglycemia in Diabetes I Patients Using an Extended de Bruijn Graph.</span> <span class="v">Scientific
-        Reports</span>, 14, 31251, 2024.<br/>
-        <span class="meta"><span class="tag">[NATURE&nbsp;PORTFOLIO]</span> DOI&nbsp;10.1038/s41598-024-82649-4 ·
-        CODE&nbsp;github.com/KurbanIntelligenceLab/dBG-Hypoglycemia-Forecast</span></div>
-    </div>
-
-    <div class="cite">
-      <span class="no">[4]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, H. Kurban, P. Sharma, M. O. Kulekci, E. K. Buxton,
-        M. Raeeszadeh-Sarmazdeh, M. M. Dalkilic. <span class="t">An Extended de Bruijn Graph for Feature Engineering
-        Over Biological Sequential Data.</span> <span class="v">Machine Learning: Science and Technology</span>,
-        5(3), 035020, 2024.<br/>
-        <span class="meta"><span class="tag">[IF&nbsp;6.8&nbsp;·&nbsp;OPEN&nbsp;ACCESS]</span>
-        DOI&nbsp;10.1088/2632-2153/ad5fde</span></div>
-    </div>
-
-    <p class="sub-label">Conferences &amp; Workshops</p>
-
-    <div class="cite">
-      <span class="no">[5]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, I. B. Altun, M. Dalkilic, E. Buxton, H. Kurban.
-        <span class="t">Multivariate de Bruijn Graphs: A Symbolic Graph Framework for Time Series Forecasting.</span>
-        <span class="v">ICML 2025, 1st Workshop on Foundation Models for Structured Data</span>, Vancouver, 2025.<br/>
-        <span class="meta"><span class="tag">[ICML&nbsp;WORKSHOP]</span> ARXIV&nbsp;2505.22768 ·
-        CODE&nbsp;github.com/KurbanIntelligenceLab/MultdBG-Time-Series-Library</span></div>
-    </div>
-
-    <div class="cite">
-      <span class="no">[6]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, I. B. Altun, S. R. Fahim, H. Kurban, M. M. Dalkilic,
-        R. Atat. <span class="t">De Bruijn Graph-Enhanced Time Series Models for Electricity Load
-        Forecasting.</span> <span class="v">International Symposium on Signals, Circuits and Systems (ISSCS)</span>,
-        Iasi, Romania, pp. 1–4, 2025.<br/>
-        <span class="meta">DOI&nbsp;10.1109/ISSCS66034.2025.11105646</span></div>
-    </div>
-
+  <div class="entry">
+    <div class="line"><span class="org">Texas A&amp;M University at Qatar</span><span class="date">2024</span></div>
+    <div class="line sub"><span class="role">Research Associate</span><span class="place">Doha, Qatar</span></div>
+    <ul>
+      <li>Researched self-supervised and federated video learning in the compressed domain to preserve privacy and
+        reduce communication overhead.</li>
+    </ul>
   </div>
 
-  <div class="page-foot">
-    <span>CAKIROGLU,&nbsp;M.&nbsp;O.&nbsp;·&nbsp;CURRICULUM&nbsp;VITAE</span>
-    <span>1&nbsp;/&nbsp;2</span>
-  </div>
-</div>
-
-<!-- ══════════════ PAGE 2 ══════════════ -->
-<div class="page">
-  <div class="running-head">
-    <span>CAKIROGLU,&nbsp;M.&nbsp;O.</span>
-    <span class="rh-mid">CURRICULUM&nbsp;VITAE</span>
-    <span>JULY&nbsp;2026</span>
-  </div>
-  <div class="double-rule"></div>
-
-  <div class="sec">
-    <p class="sub-label" style="margin-top:0">Conferences &amp; Workshops (continued)</p>
-
-    <div class="cite">
-      <span class="no">[7]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, H. Kurban, E. K. Buxton, M. Dalkilic.
-        <span class="t">A Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting
-        Using TimesNet (Extended Abstract).</span> <span class="v">IEEE International Conference on Data Science and
-        Advanced Analytics (DSAA)</span>, San Diego, pp. 1–3, 2024.<br/>
-        <span class="meta">DOI&nbsp;10.1109/DSAA61799.2024.10722826</span></div>
-    </div>
-
-    <p class="sub-label">Preprints</p>
-
-    <div class="cite">
-      <span class="no">[8]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, M. Dalkilic, H. Kurban. <span class="t">The Spectrum Is
-        Not Enough: When Context Helps Time-Series Forecasting.</span> <span class="v">arXiv:2607.13006</span>,
-        2026.<br/>
-        <span class="meta">CODE&nbsp;github.com/KurbanIntelligenceLab/SINE</span></div>
-    </div>
-
-    <div class="cite">
-      <span class="no">[9]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, Z. Lu, M. M. Dalkilic, H. Kurban.
-        <span class="t">Auditing Generalization in AI-Generated Video Detection: A Six-Control Protocol and the
-        VidAudit Toolkit.</span> <span class="v">arXiv:2606.31004</span>, 2026.<br/>
-        <span class="meta">CODE&nbsp;github.com/KurbanIntelligenceLab/vidaudit</span></div>
-    </div>
-
-    <div class="cite">
-      <span class="no">[10]</span>
-      <div class="body">I. B. Altun, <b class="self">M. O. Cakiroglu</b>, E. Buxton, M. Dalkilic, H. Kurban.
-        <span class="t">LGQ: Learnable Geometric Quantization for Image Tokenization.</span>
-        <span class="v">arXiv:2602.16086</span>, 2026.<br/>
-        <span class="meta">CODE&nbsp;github.com/KurbanIntelligenceLab/LGQ</span></div>
-    </div>
-
-    <div class="cite">
-      <span class="no">[11]</span>
-      <div class="body"><b class="self">M. O. Cakiroglu</b>, I. B. Altun, Z. Lu, M. Dalkilic, H. Kurban.
-        <span class="t">Temporal Realism Evaluation of Generated Videos Using Compressed-Domain Motion
-        Vectors.</span> <span class="v">arXiv:2511.13897</span>, 2025.<br/>
-        <span class="meta"><span class="tag">[IN&nbsp;SUBMISSION]</span>
-        CODE&nbsp;github.com/KurbanIntelligenceLab/Motion-Vector-Learning</span></div>
-    </div>
+  <div class="entry">
+    <div class="line"><span class="org">Indiana University</span><span class="date">2023 – Present</span></div>
+    <div class="line sub"><span class="role">Associate Instructor</span><span class="place">Bloomington, IN</span></div>
+    <ul>
+      <li>CSCI-B 657 Computer Vision (2024, with David Crandall); CSCI-C 200 Introduction to Computers and Programming
+        (2023 – Present, with Mehmet M. Dalkilic).</li>
+    </ul>
   </div>
 
-  <div class="sec">
-    <p class="sec-label">RESEARCH&nbsp;APPOINTMENTS</p>
-    <dl>
-      <div class="row">
-        <dt>2024</dt>
-        <dd><b>Research Associate</b> · Texas A&amp;M University at Qatar, Doha<br/>
-          <span class="note">Self-supervised learning frameworks for video and federated video learning in the
-          compressed domain, preserving privacy and reducing communication overhead.</span></dd>
-      </div>
-      <div class="row">
-        <dt>2023–</dt>
-        <dd><b>Student Researcher</b> · Kurban Intelligence Lab<br/>
-          <span class="note">De Bruijn graph representations for time series, clinical forecasting, protein
-          classification, and video understanding.</span></dd>
-      </div>
-    </dl>
+  <div class="entry">
+    <div class="line"><span class="org">Innova IT Solutions</span><span class="date">2021 – 2023</span></div>
+    <div class="line sub"><span class="role">Full-Stack Software Developer</span><span class="place">Türkiye</span></div>
+    <ul>
+      <li>Built MARS, a centralized fault-management system for national telecommunication networks, as Spring Boot
+        microservices with PL/SQL and MongoDB back ends and React and Vaadin front ends.</li>
+    </ul>
   </div>
+</section>
 
-  <div class="sec">
-    <p class="sec-label">TEACHING</p>
-    <dl>
-      <div class="row">
-        <dt>2023–</dt>
-        <dd><b>CSCI-C 200 · Introduction to Computers and Programming</b> · Associate Instructor, Indiana
-          University<br/><span class="note">with Prof. Mehmet M. Dalkilic</span></dd>
-      </div>
-      <div class="row">
-        <dt>2024</dt>
-        <dd><b>CSCI-B 657 · Computer Vision</b> · Associate Instructor, Indiana University<br/>
-          <span class="note">with Prof. David Crandall</span></dd>
-      </div>
-    </dl>
-  </div>
+<section class="skills">
+  <h2>Skills</h2>
+  <p><b>Machine learning</b><span>PyTorch; video forensics; compressed-domain video (H.264/HEVC motion vectors);
+    vision-language models; adversarial robustness; self-supervised and federated learning; image tokenization;
+    time-series forecasting; graph representations</span></p>
+  <p><b>Evaluation and statistics</b><span>Benchmark auditing; permutation and paired tests; calibration and
+    anytime-valid decision rules; robustness evaluation</span></p>
+  <p><b>Software</b><span>Python, Java, SQL (PL/SQL), JavaScript (React), Spring Boot, MongoDB, Linux, Git</span></p>
+</section>
 
-  <div class="two-col">
-    <div class="sec">
-      <p class="sec-label">RECOGNITION</p>
-      <dl>
-        <div class="row">
-          <dt>2023</dt>
-          <dd><b>Luddy Doctoral Associate Instructor Fellowship</b> · Luddy School of Informatics, Computing, and
-            Engineering</dd>
-        </div>
-      </dl>
-    </div>
-    <div class="sec">
-      <p class="sec-label">OPEN&nbsp;SOURCE</p>
-      <dl>
-        <div class="row">
-          <dt>2024–</dt>
-          <dd>Maintainer of the research code behind refs [1]–[11] at
-            <b>github.com/KurbanIntelligenceLab</b></dd>
-        </div>
-      </dl>
-    </div>
-  </div>
+<section class="pubs">
+  <h2>Publications</h2>
+  <p class="note">17 papers, first author on 16. Code for each at github.com/KurbanIntelligenceLab.</p>
 
-  <div class="sec">
-    <p class="sec-label">INDUSTRY</p>
-    <dl>
-      <div class="row">
-        <dt>2021–23</dt>
-        <dd><b>Full-Stack Software Developer</b> · Innova IT Solutions<br/>
-          <span class="note">Built MARS, a centralized fault-management system for national telecommunication
-          networks: Spring Boot microservices over PL/SQL and MongoDB, React and Vaadin front ends, delivered in
-          an agile environment.</span></dd>
-      </div>
-    </dl>
-  </div>
+  <h3>Conference papers</h3>
+  <div class="pub"><span class="no">[1]</span><span><span class="me">M. O. Cakiroglu</span>, M. M. Dalkilic, H. Kurban. <span class="t">Oracle Gaps in Reliability Coverage: Sampling Noise or Policy Specialization?</span> <span class="v">International Conference on Learning Representations</span> (<span class="badge">ICLR 2027</span>), accepted.</span></div>
+  <div class="pub"><span class="no">[2]</span><span><span class="me">M. O. Cakiroglu</span>, M. M. Dalkilic, H. Kurban. <span class="t">Detect Early, Escalate Rarely: Anytime Detection of AI-Generated Video from the Compressed Bitstream.</span> <span class="v">AAAI Conference on Artificial Intelligence</span> (<span class="badge">AAAI 2027</span>), accepted.</span></div>
+  <div class="pub"><span class="no">[3]</span><span><span class="me">M. O. Cakiroglu</span>, I. B. Altun, M. M. Dalkilic, E. Buxton, H. Kurban. <span class="t">Multivariate de Bruijn Graphs: A Symbolic Graph Framework for Time Series Forecasting.</span> <span class="v">ICML 2025 Workshop on Foundation Models for Structured Data</span>, 2025.</span></div>
+  <div class="pub"><span class="no">[4]</span><span><span class="me">M. O. Cakiroglu</span>, I. B. Altun, S. R. Fahim, H. Kurban, M. M. Dalkilic, R. Atat, A. Takiddin, E. Serpedin, K. Qaraqe. <span class="t">De Bruijn Graph-Enhanced Time Series Models for Electricity Load Forecasting.</span> <span class="v">International Symposium on Signals, Circuits and Systems (ISSCS)</span>, 2025.</span></div>
+  <div class="pub"><span class="no">[5]</span><span><span class="me">M. O. Cakiroglu</span>, H. Kurban, E. K. Buxton, M. M. Dalkilic. <span class="t">A Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting Using TimesNet (Extended Abstract).</span> <span class="v">IEEE International Conference on Data Science and Advanced Analytics (DSAA)</span>, 2024.</span></div>
 
-  <p class="fine">INTERESTS&nbsp;·&nbsp;ELECTRIC&nbsp;GUITAR&nbsp;·&nbsp;LINUX&nbsp;&amp;&nbsp;OPEN-SOURCE&nbsp;SOFTWARE</p>
+  <h3>Journal articles</h3>
+  <div class="pub"><span class="no">[6]</span><span><span class="me">M. O. Cakiroglu</span>, I. B. Altun, S. R. Fahim, H. Kurban, M. M. Dalkilic, R. Atat, A. Takiddin, E. Serpedin. <span class="t">An Extended Frequency-Improved Legendre Memory Model for Enhanced Long-Term Electricity Load Forecasting.</span> <span class="v">IEEE Open Access Journal of Power and Energy</span>, 12, 691–701, 2025.</span></div>
+  <div class="pub"><span class="no">[7]</span><span><span class="me">M. O. Cakiroglu</span>, H. Kurban, E. Buxton, M. M. Dalkilic. <span class="t">A Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting Using TimesNet.</span> <span class="v">IEEE Access</span>, 13, 123182–123198, 2025.</span></div>
+  <div class="pub"><span class="no">[8]</span><span><span class="me">M. O. Cakiroglu</span>, H. Kurban, L. Aljihmani, K. Qaraqe, G. Petrovski, M. M. Dalkilic. <span class="t">A Reinforcement Learning Approach to Effective Forecasting of Pediatric Hypoglycemia in Diabetes I Patients Using an Extended de Bruijn Graph.</span> <span class="v">Nature Scientific Reports</span>, 14, 31251, 2024.</span></div>
+  <div class="pub"><span class="no">[9]</span><span><span class="me">M. O. Cakiroglu</span>, H. Kurban, P. Sharma, M. O. Kulekci, E. K. Buxton, M. Raeeszadeh-Sarmazdeh, M. M. Dalkilic. <span class="t">An Extended de Bruijn Graph for Feature Engineering Over Biological Sequential Data.</span> <span class="v">Machine Learning: Science and Technology</span>, 5(3), 035020, 2024.</span></div>
 
-  <div class="page-foot">
-    <span>TYPESET&nbsp;IN&nbsp;FRAUNCES,&nbsp;NEWSREADER&nbsp;&amp;&nbsp;FRAGMENT&nbsp;MONO&nbsp;·&nbsp;INK&nbsp;#1E1A15&nbsp;ON&nbsp;IVORY&nbsp;WOVE&nbsp;#F7F3EB</span>
-    <span>2&nbsp;/&nbsp;2</span>
-  </div>
-</div>
+  <h3>Preprints under review</h3>
+  <div class="pub"><span class="no">[10]</span><span><span class="me">M. O. Cakiroglu</span>, E. Buxton, M. M. Dalkilic, H. Kurban. <span class="t">Phantom Robustness: Gradient Evaluations Give False Assurance for Motion-Vector Detectors of AI-Generated Video.</span> <span class="meta">arXiv:2612.06432</span>, 2026.</span></div>
+  <div class="pub"><span class="no">[11]</span><span><span class="me">M. O. Cakiroglu</span>, E. Buxton, M. M. Dalkilic, H. Kurban. <span class="t">CivicBench: Robust Detection of AI-Generated Political Video.</span> <span class="meta">arXiv:2611.29766</span>, 2026.</span></div>
+  <div class="pub"><span class="no">[12]</span><span><span class="me">M. O. Cakiroglu</span>, E. Buxton, M. M. Dalkilic, H. Kurban. <span class="t">Certified Interface Aliases: Exact Collisions in Vision-Language Preprocessing, and When They Exist.</span> <span class="meta">arXiv:2609.33003</span>, 2026.</span></div>
+  <div class="pub"><span class="no">[13]</span><span><span class="me">M. O. Cakiroglu</span>, E. Buxton, M. M. Dalkilic, H. Kurban. <span class="t">When Does Retrieval Help Time-Series Forecasting?</span> <span class="meta">arXiv:2609.20193</span>, 2026.</span></div>
+  <div class="pub"><span class="no">[14]</span><span><span class="me">M. O. Cakiroglu</span>, M. M. Dalkilic, H. Kurban. <span class="t">The Spectrum Is Not Enough: When Context Helps Time-Series Forecasting.</span> <span class="meta">arXiv:2607.13006</span>, 2026.</span></div>
+  <div class="pub"><span class="no">[15]</span><span><span class="me">M. O. Cakiroglu</span>, Z. Lu, M. M. Dalkilic, H. Kurban. <span class="t">Where the Real Clips Came From: Corpus Identity in AI-Generated Video Detection.</span> <span class="meta">arXiv:2606.31004</span>, 2026.</span></div>
+  <div class="pub"><span class="no">[16]</span><span>I. B. Altun, <span class="me">M. O. Cakiroglu</span>, E. Buxton, M. M. Dalkilic, H. Kurban. <span class="t">LGQ: Learnable Geometric Quantization for Image Tokenization.</span> <span class="meta">arXiv:2602.16086</span>, 2026.</span></div>
+  <div class="pub"><span class="no">[17]</span><span><span class="me">M. O. Cakiroglu</span>, I. B. Altun, Z. Lu, M. M. Dalkilic, H. Kurban. <span class="t">Temporal Realism Evaluation of Generated Videos Using Compressed-Domain Motion Vectors.</span> <span class="meta">arXiv:2511.13897</span>, 2025.</span></div>
+</section>
 
 </body>
 </html>

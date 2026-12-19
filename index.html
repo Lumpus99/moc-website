@@ -3,855 +3,666 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Mert Onur Cakiroglu · Selected Works</title>
-  <meta name="description" content="Mert Onur Cakiroglu is a doctoral researcher in Computer Science at Indiana University Bloomington. He turns video, time series, and proteins into symbolic graphs that machines can reason about."/>
+  <title>Mert Onur Cakiroglu</title>
+  <meta name="description" content="Mert Onur Cakiroglu is a doctoral researcher in Computer Science at Indiana University Bloomington. He works on efficient detection of AI-generated and forged video, and builds the benchmarks to test it under real-world conditions."/>
+  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)"/>
+  <meta name="theme-color" content="#0E0D0B" media="(prefers-color-scheme: dark)"/>
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Mert Onur Cakiroglu · Selected Works"/>
-  <meta property="og:description" content="Doctoral researcher, Indiana University Bloomington. Machine learning for video understanding, time-series forecasting, and de Bruijn graph sequence modeling."/>
+  <meta property="og:title" content="Mert Onur Cakiroglu"/>
+  <meta property="og:description" content="Doctoral researcher, Indiana University Bloomington. Detecting AI-generated video from the codec, evaluation that holds up, and sequences as graphs. AAAI 2027 · ICLR 2027."/>
   <meta property="og:url" content="https://mert.it.com"/>
-  <meta property="og:type" content="website"/>
+  <meta property="og:type" content="profile"/>
+  <meta name="twitter:card" content="summary"/>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
   <link rel="icon" type="image/png" href="favicon.png" sizes="32x32"/>
 
-  <!-- Fonts: Fraunces (display, with SOFT/WONK axes), Newsreader (body, true italic), Fragment Mono (metadata) -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0,0..1;1,9..144,100..900,0,0..1&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Fragment+Mono:ital@0;1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
 
   <link rel="stylesheet" href="styles.css"/>
+
+  <script>
+    /* Set the theme before first paint, so there is no flash. */
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mert Onur Cakiroglu",
+    "url": "https://mert.it.com",
+    "jobTitle": "Doctoral Researcher in Computer Science",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Indiana University Bloomington" },
+    "email": "mailto:meocakir@iu.edu",
+    "sameAs": [
+      "https://scholar.google.com/citations?user=nwuqlpEAAAAJ",
+      "https://orcid.org/0009-0001-0798-1361",
+      "https://dblp.org/pid/389/3487.html",
+      "https://github.com/Lumpus99",
+      "https://www.linkedin.com/in/mert-onur-cakiroglu"
+    ]
+  }
+  </script>
 </head>
 <body>
 
-<!-- Paper grain -->
-<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#about">Skip to content</a>
 
-<!-- The spine: scroll progress as a graph traversal -->
-<div class="spine" aria-hidden="true">
-  <div class="spine-track"></div>
-  <div class="spine-fill"></div>
-</div>
-
-<!-- ═══════════════ RUNNING HEAD ═══════════════ -->
-<header class="running-head">
-  <div class="running-head-inner">
-    <span class="rh-left">CAKIROGLU,&nbsp;M.&nbsp;O.</span>
-    <nav class="rh-nav" aria-label="Sections">
-      <a href="#abstract">ABSTRACT</a>
-      <a href="#publications">PUBLICATIONS</a>
-      <a href="#figures">FIGURES</a>
-      <a href="#teaching">TEACHING</a>
-      <a href="#appendix">APPENDIX</a>
+<!-- ═══════════════ NAV ═══════════════ -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top" aria-label="Mert Onur Cakiroglu, back to top">
+      <span class="wm-mark" aria-hidden="true">M</span>M.&thinsp;O.&nbsp;Cakiroglu
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#teaching">Teaching</a>
     </nav>
-    <span class="rh-right">BLOOMINGTON,&nbsp;IN</span>
+    <div class="nav-right">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark theme">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.2"/><path d="M10 3.8 A6.2 6.2 0 0 1 10 16.2 Z"/></svg>
+      </button>
+      <a class="nav-cv" href="MertResume.pdf">CV</a>
+    </div>
   </div>
-  <div class="double-rule" aria-hidden="true"><span></span><span></span></div>
 </header>
 
 <main>
 
-<!-- ═══════════════ TITLE PAGE ═══════════════ -->
-<section class="title-page" id="top">
-  <div class="manuscript">
-    <p class="kicker reveal">SELECTED&nbsp;WORKS&nbsp;·&nbsp;VOL.&nbsp;I&nbsp;·&nbsp;2021–2026</p>
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="top">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
 
-    <h1 class="article-title">
-      <span class="title-line"><span class="w">Mert</span> <span class="w">Onur</span></span>
-      <span class="title-line"><span class="w">Cakiroglu</span><span class="terminal-period">.</span></span>
+  <div class="hero-inner wrap">
+    <p class="eyebrow enter" style="--d:80ms">Ph.D. Researcher · Computer Science · Indiana University Bloomington</p>
+
+    <h1 class="hero-name" aria-label="Mert Onur Cakiroglu">
+      <span class="line"><span class="word" style="--d:140ms">Mert</span> <span class="word" style="--d:200ms">Onur</span></span>
+      <span class="line"><span class="word word-it" style="--d:260ms">Cakiroglu</span></span>
     </h1>
 
-    <div class="title-grid">
-      <div class="title-text">
-        <p class="abstract-lead reveal"><strong>Abstract:</strong> I teach machines to read the structure hidden in
-          sequences. My research turns video, electricity grids, glucose traces, and proteins into symbolic graphs:
-          de&nbsp;Bruijn graphs, borrowed from genomics, so that neural models can reason over them. I am a
-          doctoral researcher in Computer Science at Indiana University Bloomington, with eleven works spanning
-          <em>Scientific Reports</em>, <em>IEEE Access</em>, <em>Machine Learning: Science and Technology</em>,
-          and an ICML 2025 workshop.</p>
-        <p class="index-terms reveal"><span class="it-label">Index Terms:</span> de Bruijn graphs, video understanding,
-          time-series forecasting, self-supervised learning, protein classification</p>
-        <p class="title-actions reveal">
-          <a class="action-link" href="#publications">READ THE RESEARCH&nbsp;↓</a>
-          <a class="action-ghost" href="MertResume.pdf" download>CURRICULUM&nbsp;VITAE&nbsp;↧</a>
-        </p>
-      </div>
+    <p class="hero-lede enter" style="--d:380ms">I build efficient detectors for AI-generated and forged
+      video, and the benchmarks that test them under adversarial attack and dataset shift, built from real-world
+      cases such as political deepfakes. As fakes get easier to make, this matters for politics, journalism, and
+      public trust. Previously, I also worked on time-series forecasting models.</p>
 
-      <figure class="fig fig-hero reveal" id="fig1">
-        <svg viewBox="0 20 380 392" role="img" aria-label="A de Bruijn graph with k equal to 2. A highlighted walk traverses eight nodes.">
-          <defs>
-            <marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="var(--ink-hairline-solid)" stroke-width="1.4"/>
-            </marker>
-            <marker id="arr-rubric" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="var(--rubric)" stroke-width="1.6"/>
-            </marker>
-          </defs>
-
-          <!-- ink component: ME→ER→RT→TO→ON→NU→UR plus decoy joins -->
-          <g class="g-ink" fill="none" stroke="var(--ink-hairline-solid)" stroke-width="1">
-            <path d="M 52 210 Q 68 248 96 268" marker-end="url(#arr-ink)"/>      <!-- ME→ER -->
-            <path d="M 112 258 Q 148 222 186 208" marker-end="url(#arr-ink)"/>   <!-- ER→RT -->
-            <path d="M 202 216 Q 240 262 268 300" marker-end="url(#arr-ink)"/>   <!-- RT→TO -->
-            <path d="M 274 316 Q 260 356 234 380" marker-end="url(#arr-ink)"/>   <!-- TO→ON -->
-            <path d="M 218 386 Q 172 396 136 380" marker-end="url(#arr-ink)"/>   <!-- ON→NU -->
-            <path d="M 124 368 Q 96 340 92 312" marker-end="url(#arr-ink)"/>     <!-- NU→UR -->
-            <path d="M 104 296 Q 148 268 184 218" marker-end="url(#arr-ink)"/>   <!-- UR→RT decoy -->
-            <path d="M 112 270 Q 190 236 246 190" marker-end="url(#arr-ink)"/>   <!-- ER→RO decoy -->
-            <path d="M 296 118 Q 260 160 206 202" marker-end="url(#arr-ink)"/>   <!-- IR→RT decoy -->
-          </g>
-
-          <!-- the walk: CA→AK→KI→IR→RO→OG→GL→LU -->
-          <g class="g-walk" fill="none" stroke="var(--rubric)" stroke-width="1.5">
-            <path class="walk-seg" d="M 74 60 Q 116 38 158 48" marker-end="url(#arr-rubric)"/>    <!-- CA→AK -->
-            <path class="walk-seg" d="M 190 56 Q 228 68 252 88" marker-end="url(#arr-rubric)"/>   <!-- AK→KI -->
-            <path class="walk-seg" d="M 276 104 Q 292 108 298 110" marker-end="url(#arr-rubric)"/><!-- KI→IR -->
-            <path class="walk-seg" d="M 306 128 Q 296 158 276 174" marker-end="url(#arr-rubric)"/><!-- IR→RO -->
-            <path class="walk-seg" d="M 246 186 Q 216 194 192 190" marker-end="url(#arr-rubric)"/><!-- RO→OG -->
-            <path class="walk-seg" d="M 162 184 Q 118 176 88 188" marker-end="url(#arr-rubric)"/> <!-- OG→GL -->
-            <path class="walk-seg" d="M 66 202 Q 48 226 52 252" marker-end="url(#arr-rubric)"/>   <!-- GL→LU -->
-          </g>
-
-          <!-- nodes: the walk (vermillion-stroked) -->
-          <g class="g-nodes">
-            <g class="node walk-node"><circle cx="60" cy="64" r="13"/><text x="60" y="64">CA</text></g>
-            <g class="node walk-node"><circle cx="174" cy="50" r="13"/><text x="174" y="50">AK</text></g>
-            <g class="node walk-node"><circle cx="264" cy="96" r="13"/><text x="264" y="96">KI</text></g>
-            <g class="node walk-node"><circle cx="308" cy="114" r="13"/><text x="308" y="114">IR</text></g>
-            <g class="node walk-node"><circle cx="262" cy="182" r="13"/><text x="262" y="182">RO</text></g>
-            <g class="node walk-node"><circle cx="176" cy="188" r="13"/><text x="176" y="188">OG</text></g>
-            <g class="node walk-node"><circle cx="76" cy="192" r="13"/><text x="76" y="192">GL</text></g>
-            <g class="node walk-node"><circle cx="54" cy="266" r="13"/><text x="54" y="266">LU</text></g>
-          </g>
-          <!-- nodes: the surrounding graph (ink) -->
-          <g class="g-nodes">
-            <g class="node ink-node"><circle cx="44" cy="196" r="13"/><text x="44" y="196">ME</text></g>
-            <g class="node ink-node"><circle cx="104" cy="264" r="13"/><text x="104" y="264">ER</text></g>
-            <g class="node ink-node"><circle cx="194" cy="210" r="13"/><text x="194" y="210">RT</text></g>
-            <g class="node ink-node"><circle cx="272" cy="308" r="13"/><text x="272" y="308">TO</text></g>
-            <g class="node ink-node"><circle cx="226" cy="384" r="13"/><text x="226" y="384">ON</text></g>
-            <g class="node ink-node"><circle cx="128" cy="374" r="13"/><text x="128" y="374">NU</text></g>
-            <g class="node ink-node"><circle cx="96" cy="304" r="13"/><text x="96" y="304">UR</text></g>
-          </g>
-        </svg>
-        <figcaption><span class="fig-label">FIG.&nbsp;1.</span> A de Bruijn graph, <em>k</em>&nbsp;=&nbsp;2. The
-          highlighted wal<span class="wonk">k</span> reconstructs a familiar sequence; verification is left as an
-          exercise for the reader.</figcaption>
-      </figure>
+    <div class="hero-actions enter" style="--d:480ms">
+      <a class="btn btn-solid" href="#publications">See the work</a>
+      <ul class="hero-links">
+        <li><a href="mailto:meocakir@iu.edu">Email</a></li>
+        <li><a href="https://scholar.google.com/citations?user=nwuqlpEAAAAJ" target="_blank" rel="noopener">Scholar</a></li>
+        <li><a href="https://github.com/Lumpus99" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="MertResume.pdf">CV</a></li>
+      </ul>
     </div>
+  </div>
 
-    <footer class="page-footer reveal">
-      <span class="pf-num">1</span>
-      <a class="pf-continue" href="#abstract">CONTINUE&nbsp;READING&nbsp;↓</a>
-    </footer>
+  <div class="hero-caption wrap enter" style="--d:620ms">
+    <p class="cap-text"><span class="cap-label">Fig. 0</span> Motion vectors from your cursor, as a video
+      encoder records them. Some of my detectors read these compressed-domain signals to spot AI-generated video.</p>
+    <div class="cap-side">
+      <p class="cap-readout" aria-hidden="true"><span id="ro-frame">FRAME 0000</span><span id="ro-type">I</span><span id="ro-mag">|MV| 0.00 PX</span></p>
+      <button class="motion-switch" id="motion-toggle" type="button" role="switch" aria-checked="true" aria-label="Background motion" hidden>
+        <span class="ms-label" aria-hidden="true">Motion</span><span class="ms-track" aria-hidden="true"><span class="ms-knob"></span></span>
+      </button>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════ 01 · ABSTRACT ═══════════════ -->
-<section class="section" id="abstract">
-  <div class="manuscript">
-    <header class="section-head">
-      <span class="section-no" data-spine-node="01">01</span>
-      <h2 class="section-title">Abstract</h2>
-      <span class="section-sub">THE&nbsp;AUTHOR,&nbsp;IN&nbsp;BRIEF</span>
+<!-- ═══════════════ 01 · ABOUT ═══════════════ -->
+<section class="section" id="about">
+  <div class="wrap section-grid">
+    <header class="section-label" data-reveal>
+      <span class="sl-no">01</span>
+      <h2 class="sl-title">About</h2>
     </header>
 
-    <div class="section-grid">
-      <div class="section-body">
-        <p class="reveal">Mert Onur Cakiroglu is a doctoral researcher in Computer Science at Indiana University
-          Bloomington's Luddy School of Informatics, Computing, and Engineering, advised by
-          Prof.&nbsp;Mehmet&nbsp;M.&nbsp;Dalkilic and co-advised by Dr.&nbsp;Hasan&nbsp;Kurban. His work asks a single
-          question in many domains: <em>what does a neural model gain when a continuous signal is first re-written as
-          a symbolic graph?</em></p>
-        <p class="reveal">The answer, so far, spans an unusual range for an early-career researcher: forecasting
-          electricity demand across power grids, anticipating hypoglycemic events in children with Type&nbsp;1
-          diabetes (published in <em>Scientific Reports</em> with clinicians at Sidra Medicine), classifying
-          proteins from sequence alone, and, most recently, judging whether AI-generated video moves the way the real
-          world does. Before the doctorate he was a research associate at Texas&nbsp;A&amp;M University at Qatar,
-          building self-supervised and federated learning systems for video in the compressed domain, and a full-stack
-          engineer shipping fault-management systems for national telecom infrastructure.</p>
-        <p class="reveal">He is first author on ten of the eleven works catalogued below.</p>
-      </div>
-
-      <aside class="marginalia">
-        <div class="correspondence reveal">
-          <p class="corr-label">CORRESPONDENCE</p>
-          <a class="corr-mail" href="mailto:meocakir@iu.edu">meocakir@iu.edu</a>
-          <ul class="corr-links">
-            <li><a href="https://scholar.google.com/citations?user=nwuqlpEAAAAJ" target="_blank" rel="noopener">GOOGLE&nbsp;SCHOLAR&nbsp;↗</a></li>
-            <li><a href="https://orcid.org/0009-0001-0798-1361" target="_blank" rel="noopener">ORCID&nbsp;↗</a></li>
-            <li><a href="https://dblp.org/pid/389/3487.html" target="_blank" rel="noopener">DBLP&nbsp;↗</a></li>
-            <li><a href="https://github.com/Lumpus99" target="_blank" rel="noopener">GITHUB&nbsp;↗</a></li>
-            <li><a href="https://www.linkedin.com/in/mert-onur-cakiroglu" target="_blank" rel="noopener">LINKEDIN&nbsp;↗</a></li>
-            <li><a href="https://kurbanintelligencelab.com/" target="_blank" rel="noopener">KURBAN&nbsp;INTELLIGENCE&nbsp;LAB&nbsp;↗</a></li>
-          </ul>
+    <div class="section-body">
+      <div class="about-cols">
+        <div class="prose">
+          <p data-reveal>I&rsquo;m a doctoral researcher in Computer Science at Indiana University Bloomington, advised by
+            Prof.&nbsp;Mehmet&nbsp;M.&nbsp;Dalkilic and Dr.&nbsp;Hasan&nbsp;Kurban in the
+            <a class="ilink" href="https://kurbanintelligencelab.com/" target="_blank" rel="noopener">Kurban Intelligence Lab</a>.</p>
+          <p data-reveal>Most of my recent work is on efficient detection of AI-generated and forged video. Some of
+            my detectors work in the compressed domain, scoring a clip while it is still streaming, on a CPU
+            (<a class="ilink" href="#p-streamdet">AAAI&nbsp;2027</a>). I also build benchmarks from real-world
+            cases, such as AI-generated political video, to test detectors under adversarial attack.</p>
+          <p data-reveal>I also study whether reported results hold up: when apparent gains in vision-language
+            models come from sampling noise (<a class="ilink" href="#p-oracle">ICLR&nbsp;2027</a>), and when deepfake
+            benchmarks reward source bias instead of real detection.</p>
+          <p data-reveal>Before video, I worked on time-series forecasting. I turned continuous signals into
+            de&nbsp;Bruijn graphs, the structure genome assemblers rely on, so forecasting models could learn from
+            recurring patterns. I applied this to electricity load forecasting for power grids
+            (<a class="ilink" href="#p-dragon">ICML&nbsp;2025</a>, <a class="ilink" href="#p-access"><em>IEEE Access</em></a>) and to predicting
+            hypoglycemia in children with Type&nbsp;1 diabetes, with clinicians at Sidra Medicine
+            (<a class="ilink" href="#p-scirep"><em>Nature Scientific Reports</em></a>). Before the
+            Ph.D., I spent two years as a full-stack engineer at Innova, building fault-management software for
+            national telecom networks.</p>
+          <div class="offclock" data-reveal>
+            <span class="buddy-home">
+              <button class="buddy" id="buddy" type="button" aria-pressed="false"
+                aria-label="Mini Mert, a tiny guitar-playing version of me. Click and he follows your cursor; click again to send him home.">
+                <svg viewBox="0 0 96 96" aria-hidden="true">
+                  <ellipse class="b-shadow" cx="46" cy="91" rx="20" ry="3"/>
+                  <g class="b-notes">
+                    <g class="b-note n1"><ellipse cx="16" cy="22" rx="2.7" ry="2.1"/><path d="M18.5 22V11.5q4.4 1.4 3.6 6.4"/></g>
+                    <g class="b-note n2"><ellipse cx="8" cy="34" rx="2.3" ry="1.8"/><path d="M10.2 34v-8.4q3.6 1.2 3 5.2"/></g>
+                  </g>
+                  <g class="b-body"><g class="b-fig">
+                    <rect class="b-pants" x="36" y="67" width="8.4" height="19" rx="3"/>
+                    <rect class="b-pants" x="47.6" y="67" width="8.4" height="19" rx="3"/>
+                    <rect class="b-shoe" x="32.6" y="83.4" width="12.6" height="6.4" rx="3.2"/>
+                    <rect class="b-shoe" x="47.2" y="83.4" width="12.6" height="6.4" rx="3.2"/>
+                    <path class="b-tee" d="M33 50q0-6.6 6.4-7.4h13.2q6.4.8 6.4 7.4l1 19.4q0 3.4-3.2 3.4H35.2q-3.2 0-3.2-3.4z"/>
+                    <path class="b-strap" d="M32 69 57.6 44.8"/>
+                    <rect class="b-skin" x="42" y="37" width="8" height="7.6" rx="2"/>
+                    <circle class="b-skin" cx="30.4" cy="27.6" r="3.2"/>
+                    <circle class="b-skin" cx="61.6" cy="27.6" r="3.2"/>
+                    <circle class="b-skin" cx="46" cy="25.6" r="15.6"/>
+                    <path class="b-hair" d="M30 29C27 18 32 9 42 7.2c6-1.2 12-.8 16 1.4l6-2-2.4 5c2 2.4 2.8 6.4.8 14.4L60 20.6c-4 1.4-10 1.4-16-1.2l-4 5.2-1.4-4.8-4.6 5.6-.4-4.6z"/>
+                    <path class="b-shine" d="M40.4 10.8c5.4-1.6 11-1.2 15 .6M35.4 15.4q1.8-2.8 4.6-3.4"/>
+                    <circle class="b-blush" cx="35.4" cy="34.4" r="2.4"/>
+                    <circle class="b-blush" cx="56.6" cy="34.4" r="2.4"/>
+                    <g class="b-shades">
+                      <path d="M35.2 26.4h8.8q.9 0 .7 1l-.6 3.4q-.5 2.4-3 2.4h-2.8q-2.6 0-3.1-2.4l-.7-3.4q-.2-1 .7-1zM47.8 26.4h8.8q.9 0 .7 1l-.6 3.4q-.5 2.4-3 2.4h-2.8q-2.6 0-3.1-2.4l-.7-3.4q-.2-1 .7-1zM44.6 27.6q1.6-1 3.2 0M35.2 27.2l-4.6-.8M56.6 27.2l4.6-.8"/>
+                    </g>
+                    <path class="b-glint" d="M37.4 29.6l2.4-2M50 29.6l2.4-2"/>
+                    <path class="b-mouth" d="M42.2 34.6q4 4.4 8.4-.6q-4.4 1.8-8.4.6z"/>
+                    <path class="b-limb-o" d="M57.2 47.6Q68.4 62.6 66.7 54.9"/>
+                    <path class="b-limb" d="M57.2 47.6Q68.4 62.6 66.7 54.9"/>
+                    <ellipse class="b-hand" cx="63.49" cy="47.88" rx="1.5" ry="1.9" transform="rotate(-25 63.49 47.88)"/>
+                    <ellipse class="b-hand" cx="66.69" cy="53.34" rx="3.4" ry="3" transform="rotate(-25 66.69 53.34)"/>
+                    <g class="b-guitar" transform="translate(36 64) rotate(-25) scale(-0.85 0.85) translate(-64 -64)">
+                      <circle class="b-dark" cx="5.24" cy="60.17" r=".75"/><circle class="b-dark" cx="7.23" cy="60.17" r=".75"/><circle class="b-dark" cx="9.22" cy="60.17" r=".75"/><circle class="b-dark" cx="11.20" cy="60.17" r=".75"/><circle class="b-dark" cx="13.19" cy="60.17" r=".75"/><circle class="b-dark" cx="15.17" cy="60.17" r=".75"/>
+                      <path class="b-maple" d="M18.48 61.83C18.11 60.96 17.71 61.04 16.27 60.83C14.84 60.63 11.68 60.58 9.88 60.61C8.08 60.65 6.42 60.72 5.47 61.06C4.51 61.39 4.44 61.92 4.14 62.60C3.85 63.28 3.66 64.35 3.70 65.14C3.74 65.93 3.92 66.85 4.36 67.34C4.80 67.84 5.65 68.10 6.35 68.11C7.05 68.13 7.78 67.75 8.55 67.45C9.33 67.16 10.02 66.57 10.98 66.35C11.94 66.13 13.04 66.18 14.29 66.13C15.54 66.07 17.78 66.74 18.48 66.02C19.18 65.30 18.85 62.69 18.48 61.83Z"/>
+                      <rect class="b-maple" x="17.98" y="61.6" width="39.32" height="4.8" rx=".8"/>
+                      <path class="b-fret" d="M21.58 61.6v4.8M24.50 61.6v4.8M27.26 61.6v4.8M29.86 61.6v4.8M32.32 61.6v4.8M34.64 61.6v4.8M36.83 61.6v4.8M38.90 61.6v4.8M40.85 61.6v4.8M42.69 61.6v4.8M44.43 61.6v4.8M46.07 61.6v4.8M47.62 61.6v4.8M49.08 61.6v4.8M50.46 61.6v4.8M51.77 61.6v4.8M52.99 61.6v4.8M54.15 61.6v4.8M55.25 61.6v4.8M56.28 61.6v4.8"/>
+                      <circle class="b-dot" cx="25.88" cy="64" r=".5"/><circle class="b-dot" cx="31.09" cy="64" r=".5"/><circle class="b-dot" cx="35.74" cy="64" r=".5"/><circle class="b-dot" cx="39.88" cy="64" r=".5"/><circle class="b-dot" cx="49.77" cy="64" r=".5"/><circle class="b-dot" cx="52.38" cy="64" r=".5"/><circle class="b-dot" cx="45.25" cy="63" r=".5"/><circle class="b-dot" cx="45.25" cy="65" r=".5"/>
+                      <path class="b-gbody" d="M54.21 61.61C53.95 60.80 54.13 59.88 53.75 59.14C53.36 58.39 52.72 57.72 51.90 57.13C51.07 56.54 49.55 56.02 48.81 55.59C48.06 55.15 47.60 54.89 47.42 54.50C47.24 54.12 47.43 53.59 47.73 53.27C48.02 52.95 48.37 52.60 49.19 52.57C50.02 52.55 51.45 52.83 52.67 53.11C53.89 53.40 55.43 54.08 56.53 54.27C57.62 54.47 58.07 54.49 59.23 54.27C60.39 54.05 61.87 53.44 63.48 52.96C65.08 52.48 66.95 51.67 68.88 51.42C70.81 51.16 73.19 50.94 75.06 51.42C76.92 51.89 78.81 52.83 80.07 54.27C81.33 55.71 82.17 58.00 82.62 60.06C83.07 62.12 83.03 64.44 82.78 66.62C82.52 68.81 81.98 71.45 81.08 73.19C80.18 74.92 78.89 76.20 77.37 77.05C75.85 77.90 73.77 78.26 71.97 78.28C70.17 78.31 68.17 77.61 66.56 77.20C64.96 76.79 63.73 75.97 62.32 75.81C60.90 75.66 59.32 76.22 58.07 76.27C56.82 76.33 55.67 76.35 54.83 76.12C53.99 75.89 53.34 75.37 53.05 74.89C52.77 74.40 52.83 73.73 53.13 73.19C53.43 72.65 54.26 72.22 54.83 71.64C55.40 71.06 56.27 70.36 56.53 69.71C56.78 69.07 56.53 68.34 56.37 67.78C56.22 67.23 55.78 67.02 55.60 66.39C55.42 65.76 55.52 64.80 55.29 64.00C55.06 63.20 54.47 62.42 54.21 61.61Z"/>
+                      <path class="b-guard" d="M55.76 61.61C55.86 60.45 55.63 59.96 56.53 59.45C57.43 58.93 59.23 58.78 61.16 58.52C63.09 58.26 66.24 57.80 68.11 57.90C69.97 58.00 71.45 58.52 72.35 59.14C73.25 59.75 73.38 60.29 73.51 61.61C73.64 62.92 72.97 65.72 73.13 67.01C73.28 68.30 74.01 68.30 74.44 69.33C74.86 70.36 75.63 72.16 75.67 73.19C75.71 74.22 75.42 75.05 74.67 75.50C73.92 75.95 72.42 76.08 71.20 75.89C69.97 75.70 68.88 74.73 67.34 74.34C65.79 73.96 63.41 73.89 61.93 73.57C60.45 73.25 59.29 73.06 58.46 72.41C57.62 71.77 57.34 70.72 56.91 69.71C56.49 68.71 56.10 67.74 55.91 66.39C55.72 65.04 55.65 62.76 55.76 61.61Z"/>
+                      <rect class="b-pickup" x="59.94" y="60.78" width="1.2" height="6.6" rx=".6"/><rect class="b-pickup" x="64.42" y="60.78" width="1.2" height="6.6" rx=".6"/><rect class="b-pickup" x="69.21" y="60.78" width="1.2" height="6.6" rx=".6" transform="rotate(-9 69.81 64.08)"/>
+                      <rect class="b-metal" x="72.35" y="61.22" width="2.70" height="6.72" rx=".5"/>
+                      <circle class="b-knob" cx="70.58" cy="68.55" r="1"/><circle class="b-knob" cx="72.12" cy="71.64" r="1"/><circle class="b-knob" cx="74.44" cy="74.34" r="1"/>
+                      <path class="b-string" d="M18.48 62.6H73.67M18.48 63.4H73.67M18.48 64.2H73.67M18.48 65H73.67M18.48 65.8H73.67"/>
+                    </g>
+                    <ellipse class="b-hand b-finger" cx="62.98" cy="51.76" rx="1.3" ry="2.3" transform="rotate(-25 62.98 51.76)"/>
+                    <ellipse class="b-hand b-finger" cx="65.43" cy="50.62" rx="1.3" ry="2.3" transform="rotate(-25 65.43 50.62)"/>
+                    <ellipse class="b-hand b-finger" cx="67.87" cy="49.48" rx="1.3" ry="2.3" transform="rotate(-25 67.87 49.48)"/>
+                    <g class="b-strum">
+                      <path class="b-limb-o" d="M35 47.6Q25.6 56.4 36.6 62.4"/>
+                      <path class="b-limb" d="M35 47.6Q25.6 56.4 36.6 62.4"/>
+                      <circle class="b-hand" cx="37.2" cy="62.6" r="3"/>
+                    </g>
+                  </g></g>
+                </svg>
+              </button>
+            </span>
+            <p class="aside">Off the clock: electric guitar, usually a little too loud.</p>
+          </div>
         </div>
-      </aside>
-    </div>
 
-    <footer class="page-footer"><span class="pf-num">2</span></footer>
+        <aside class="about-side">
+          <div class="card card-now" data-reveal>
+            <p class="card-k">Currently</p>
+            <p class="card-v">Building detectors for AI-generated video that still work when the uploader edits the
+              clip to fool them.</p>
+          </div>
+          <div class="card" data-reveal>
+            <p class="card-k">Elsewhere</p>
+            <ul class="elsewhere">
+              <li><a href="mailto:meocakir@iu.edu"><span>Email</span><span class="ew-v">meocakir@iu.edu</span></a></li>
+              <li><a href="https://scholar.google.com/citations?user=nwuqlpEAAAAJ" target="_blank" rel="noopener"><span>Google Scholar</span><span class="ew-arr">↗</span></a></li>
+              <li><a href="https://github.com/Lumpus99" target="_blank" rel="noopener"><span>GitHub</span><span class="ew-arr">↗</span></a></li>
+              <li><a href="https://orcid.org/0009-0001-0798-1361" target="_blank" rel="noopener"><span>ORCID</span><span class="ew-arr">↗</span></a></li>
+              <li><a href="https://dblp.org/pid/389/3487.html" target="_blank" rel="noopener"><span>DBLP</span><span class="ew-arr">↗</span></a></li>
+              <li><a href="https://www.linkedin.com/in/mert-onur-cakiroglu" target="_blank" rel="noopener"><span>LinkedIn</span><span class="ew-arr">↗</span></a></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════ 02 · PUBLICATIONS ═══════════════ -->
+<!-- ═══════════════ 02 · NEWS ═══════════════ -->
+<section class="section" id="news">
+  <div class="wrap section-grid">
+    <header class="section-label" data-reveal>
+      <span class="sl-no">02</span>
+      <h2 class="sl-title">News</h2>
+    </header>
+
+    <div class="section-body">
+      <ol class="news">
+        <li data-reveal><span class="news-date news-new">New</span><p><a class="ilink" href="#p-oracle">Oracle Gaps in Reliability Coverage</a> accepted at <b>ICLR 2027</b>.</p></li>
+        <li data-reveal><span class="news-date news-new">New</span><p><a class="ilink" href="#p-streamdet">Detect Early, Escalate Rarely</a> accepted at <b>AAAI 2027</b>.</p></li>
+        <li data-reveal><span class="news-date">Dec 2026</span><p><a class="ilink" href="#p-phantom">Phantom Robustness</a> is out: gradient evaluations can give false assurance for motion-vector detectors.</p></li>
+        <li data-reveal><span class="news-date">Nov 2026</span><p>Released <a class="ilink" href="#p-civic">CivicBench</a>, 13,432 clips for robust detection of AI-generated political video.</p></li>
+        <li data-reveal><span class="news-date">Sep 2026</span><p>Two preprints on vision-language reliability: <a class="ilink" href="#p-oracle">Oracle Gaps</a> and <a class="ilink" href="#p-alias">Certified Interface Aliases</a>.</p></li>
+        <li data-reveal><span class="news-date">Jul 2026</span><p><a class="ilink" href="#p-spectrum">The Spectrum Is Not Enough</a> and <a class="ilink" href="#p-streamdet">Detect Early, Escalate Rarely</a> on arXiv.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 03 · RESEARCH ═══════════════ -->
+<section class="section" id="research">
+  <div class="wrap section-grid">
+    <header class="section-label" data-reveal>
+      <span class="sl-no">03</span>
+      <h2 class="sl-title">Research</h2>
+    </header>
+
+    <div class="section-body">
+      <p class="section-intro" data-reveal>Three threads, one habit: before trusting a number, find out what
+        else could have produced it.</p>
+
+      <div class="threads">
+
+        <!-- Thread I -->
+        <article class="thread" data-reveal>
+          <figure class="thread-fig fig-mv" aria-hidden="true">
+            <svg viewBox="0 0 240 150">
+              <g class="mv-grid">
+                <!-- 8 × 5 macroblocks; the moving object sits in the middle -->
+              </g>
+            </svg>
+          </figure>
+          <div class="thread-text">
+            <p class="thread-no">I.</p>
+            <h3 class="thread-title">Video, read from the bitstream</h3>
+            <p>Detecting AI-generated video without decoding a single frame. The codec&rsquo;s motion field supports
+              anytime-valid detection while a clip streams, exposes benchmarks that mostly measure where their real
+              clips came from, and shows why gradient-based robustness checks can give false assurance.</p>
+            <p class="thread-refs">
+              <a href="#p-streamdet">AAAI&nbsp;2027</a><a href="#p-phantom">Phantom Robustness</a><a href="#p-civic">CivicBench</a><a href="#p-corpus">Corpus Identity</a><a href="#p-temporal">Temporal Realism</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- Thread II -->
+        <article class="thread" data-reveal>
+          <figure class="thread-fig fig-gap" aria-hidden="true">
+            <svg viewBox="0 0 240 150">
+              <text class="ft" x="16" y="30">ESTIMATED ORACLE GAP</text>
+              <rect class="bar bar-ink"  x="16" y="38" width="208" height="16"/>
+              <text class="ft ft-num" x="224" y="70" text-anchor="end">0.113</text>
+              <text class="ft" x="16" y="98">REPRODUCED BY SAMPLING NOISE ALONE</text>
+              <rect class="bar bar-noise" x="16" y="106" width="177" height="16"/>
+              <rect class="bar bar-acc"  x="193" y="106" width="31" height="16"/>
+              <text class="ft ft-num" x="190" y="138" text-anchor="end">0.096</text>
+              <text class="ft ft-acc" x="224" y="138" text-anchor="end">?</text>
+            </svg>
+          </figure>
+          <div class="thread-text">
+            <p class="thread-no">II.</p>
+            <h3 class="thread-title">Evaluations that hold up</h3>
+            <p>Permutation tests that ask whether an &ldquo;oracle gap&rdquo; between vision-language policies is
+              real specialization or selected noise, certified image pairs that are provably identical once
+              preprocessed, and regime maps for when retrieval or context actually helps a forecaster.</p>
+            <p class="thread-refs">
+              <a href="#p-oracle">ICLR&nbsp;2027</a><a href="#p-alias">Interface Aliases</a><a href="#p-retrieval">Retrieval Regimes</a><a href="#p-spectrum">The Spectrum</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- Thread III -->
+        <article class="thread" data-reveal>
+          <figure class="thread-fig fig-dbg" aria-hidden="true">
+            <svg viewBox="0 20 380 392">
+              <defs>
+                <marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="var(--ink-4)" stroke-width="1.4"/>
+                </marker>
+                <marker id="arr-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+                </marker>
+              </defs>
+              <g fill="none" stroke="var(--ink-4)" stroke-width="1.1">
+                <path d="M 52 210 Q 68 248 96 268" marker-end="url(#arr-ink)"/>
+                <path d="M 112 258 Q 148 222 186 208" marker-end="url(#arr-ink)"/>
+                <path d="M 202 216 Q 240 262 268 300" marker-end="url(#arr-ink)"/>
+                <path d="M 274 316 Q 260 356 234 380" marker-end="url(#arr-ink)"/>
+                <path d="M 218 386 Q 172 396 136 380" marker-end="url(#arr-ink)"/>
+                <path d="M 124 368 Q 96 340 92 312" marker-end="url(#arr-ink)"/>
+                <path d="M 104 296 Q 148 268 184 218" marker-end="url(#arr-ink)"/>
+                <path d="M 112 270 Q 190 236 246 190" marker-end="url(#arr-ink)"/>
+                <path d="M 296 118 Q 260 160 206 202" marker-end="url(#arr-ink)"/>
+              </g>
+              <g class="walk" fill="none" stroke="var(--accent)" stroke-width="1.6">
+                <path d="M 74 60 Q 116 38 158 48" marker-end="url(#arr-acc)"/>
+                <path d="M 190 56 Q 228 68 252 88" marker-end="url(#arr-acc)"/>
+                <path d="M 276 104 Q 292 108 298 110" marker-end="url(#arr-acc)"/>
+                <path d="M 306 128 Q 296 158 276 174" marker-end="url(#arr-acc)"/>
+                <path d="M 246 186 Q 216 194 192 190" marker-end="url(#arr-acc)"/>
+                <path d="M 162 184 Q 118 176 88 188" marker-end="url(#arr-acc)"/>
+                <path d="M 66 202 Q 48 226 52 252" marker-end="url(#arr-acc)"/>
+              </g>
+              <g class="nodes nodes-walk">
+                <g><circle cx="60" cy="64" r="14"/><text x="60" y="64">CA</text></g>
+                <g><circle cx="174" cy="50" r="14"/><text x="174" y="50">AK</text></g>
+                <g><circle cx="264" cy="96" r="14"/><text x="264" y="96">KI</text></g>
+                <g><circle cx="308" cy="114" r="14"/><text x="308" y="114">IR</text></g>
+                <g><circle cx="262" cy="182" r="14"/><text x="262" y="182">RO</text></g>
+                <g><circle cx="176" cy="188" r="14"/><text x="176" y="188">OG</text></g>
+                <g><circle cx="76" cy="192" r="14"/><text x="76" y="192">GL</text></g>
+                <g><circle cx="54" cy="266" r="14"/><text x="54" y="266">LU</text></g>
+              </g>
+              <g class="nodes nodes-ink">
+                <g><circle cx="44" cy="196" r="14"/><text x="44" y="196">ME</text></g>
+                <g><circle cx="104" cy="264" r="14"/><text x="104" y="264">ER</text></g>
+                <g><circle cx="194" cy="210" r="14"/><text x="194" y="210">RT</text></g>
+                <g><circle cx="272" cy="308" r="14"/><text x="272" y="308">TO</text></g>
+                <g><circle cx="226" cy="384" r="14"/><text x="226" y="384">ON</text></g>
+                <g><circle cx="128" cy="374" r="14"/><text x="128" y="374">NU</text></g>
+                <g><circle cx="96" cy="304" r="14"/><text x="96" y="304">UR</text></g>
+              </g>
+            </svg>
+          </figure>
+          <div class="thread-text">
+            <p class="thread-no">III.</p>
+            <h3 class="thread-title">Sequences as graphs</h3>
+            <p>Discretize a continuous signal and it becomes a string; the de&nbsp;Bruijn graphs genome assemblers
+              use then apply. This thread forecast electricity load and pediatric hypoglycemia, with clinicians at
+              Sidra Medicine, and engineered protein features from sequence alone.</p>
+            <p class="thread-refs">
+              <a href="#p-scirep">Scientific Reports</a><a href="#p-mlst">MLST</a><a href="#p-dragon">ICML&nbsp;2025 Workshop</a><a href="#p-access">IEEE Access</a>
+            </p>
+          </div>
+        </article>
+
+      </div>
+      <p class="fig-note" data-reveal><span class="cap-label">Figs.</span> Left to right: a moving object in the
+        motion field; the oracle-gap test from the ICLR&nbsp;2027 paper, where noise alone reproduces 0.096 of an
+        estimated 0.113; a de&nbsp;Bruijn graph with <em>k</em>&nbsp;=&nbsp;2 whose highlighted walk spells a
+        familiar name.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ 04 · PUBLICATIONS ═══════════════ -->
 <section class="section" id="publications">
-  <div class="manuscript">
-    <header class="section-head">
-      <span class="section-no" data-spine-node="02">02</span>
-      <h2 class="section-title">Publications</h2>
-      <span class="section-sub">REFERENCES,&nbsp;ANNOTATED</span>
+  <div class="wrap section-grid">
+    <header class="section-label" data-reveal>
+      <span class="sl-no">04</span>
+      <h2 class="sl-title">Publications</h2>
     </header>
 
-    <!-- Featured plates: the two 2026 works -->
-    <div class="featured-pair reveal">
-      <span class="stamp" aria-label="New in 2026">NEW&nbsp;·&nbsp;2026</span>
+    <div class="section-body">
+      <div class="pub-tools" data-reveal>
+        <div class="chips" role="group" aria-label="Filter by status">
+          <button class="chip is-on" type="button" data-kind="all">All <span>17</span></button>
+          <button class="chip" type="button" data-kind="peer">Peer-reviewed <span>9</span></button>
+          <button class="chip" type="button" data-kind="preprint">Preprints <span>8</span></button>
+        </div>
+        <div class="chips" role="group" aria-label="Filter by topic">
+          <button class="chip is-on" type="button" data-topic="all">Every topic</button>
+          <button class="chip" type="button" data-topic="video">Vision &amp; video</button>
+          <button class="chip" type="button" data-topic="eval">Evaluation</button>
+          <button class="chip" type="button" data-topic="seq">Sequences &amp; graphs</button>
+        </div>
+      </div>
+      <p class="pub-key" data-reveal><b>Bold</b> marks the author. Preprints are under review.</p>
 
-      <article class="plate" data-kind="preprint">
-        <p class="featured-kicker">PLATE&nbsp;I&nbsp;·&nbsp;TIME&nbsp;SERIES</p>
-        <h3 class="featured-title"><a href="https://arxiv.org/abs/2607.13006" target="_blank" rel="noopener">The
-          Spectrum Is Not Enough: When Context Helps Time-Series Forecasting</a></h3>
-        <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, M.&nbsp;Dalkilic, H.&nbsp;Kurban</p>
-        <p class="featured-gloss">A frequency spectrum tells a forecaster what repeats, and nothing about why. This
-          work maps out when contextual information genuinely improves a time-series model, and when the spectrum
-          alone was always going to be enough.</p>
-        <p class="entry-links">
-          <a href="https://arxiv.org/abs/2607.13006" target="_blank" rel="noopener">ARXIV&nbsp;↗</a>
-          <a href="https://github.com/KurbanIntelligenceLab/SINE" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-          <button class="bibtex-btn" type="button" data-bib="spectrum2026">BIBTEX</button>
-        </p>
-        <figure class="fig plate-fig">
-          <svg viewBox="0 0 300 130" role="img" aria-label="A frequency spectrum drawn as vertical stems; a highlighted context window covers what the stems miss.">
-            <!-- baseline -->
-            <line x1="16" y1="104" x2="284" y2="104" stroke="var(--ink)" stroke-width="1"/>
-            <!-- spectrum stems (ink) -->
-            <g stroke="var(--ink)" stroke-width="1.4">
-              <line x1="34"  y1="104" x2="34"  y2="46"/>
-              <line x1="56"  y1="104" x2="56"  y2="72"/>
-              <line x1="78"  y1="104" x2="78"  y2="30"/>
-              <line x1="100" y1="104" x2="100" y2="84"/>
-              <line x1="122" y1="104" x2="122" y2="58"/>
-              <line x1="144" y1="104" x2="144" y2="92"/>
-              <line x1="166" y1="104" x2="166" y2="76"/>
-              <line x1="188" y1="104" x2="188" y2="96"/>
-            </g>
-            <g fill="var(--ink)">
-              <circle cx="34" cy="46" r="2.4"/><circle cx="56" cy="72" r="2.4"/><circle cx="78" cy="30" r="2.4"/>
-              <circle cx="100" cy="84" r="2.4"/><circle cx="122" cy="58" r="2.4"/><circle cx="144" cy="92" r="2.4"/>
-              <circle cx="166" cy="76" r="2.4"/><circle cx="188" cy="96" r="2.4"/>
-            </g>
-            <!-- the context the spectrum cannot see (rubric) -->
-            <g stroke="var(--rubric)" fill="none">
-              <path d="M 208 88 C 224 84, 232 62, 246 58 S 270 44, 282 34" stroke-width="1.5" stroke-dasharray="4 3"/>
-              <path d="M 206 112 L 206 118 L 284 118 L 284 112" stroke-width="1"/>
-            </g>
-            <text x="245" y="128" text-anchor="middle" class="fig-t" fill="var(--rubric-small)">CONTEXT</text>
-            <text x="110" y="128" text-anchor="middle" class="fig-t">SPECTRUM</text>
-          </svg>
-          <figcaption><span class="fig-label">FIG.&nbsp;2.</span> The spectrum, and what it cannot see.</figcaption>
-        </figure>
-      </article>
+      <!-- ── Forthcoming ── -->
+      <div class="year-group" data-year>
+        <h3 class="year" data-reveal>Forthcoming</h3>
+        <ol class="pubs">
+          <li class="pub" id="p-oracle" data-kind="peer" data-topic="eval" data-reveal>
+            <div class="pub-venue"><span class="venue is-acc">ICLR 2027</span><span class="venue-note">Accepted</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2609.32996" target="_blank" rel="noopener">Oracle Gaps in Reliability Coverage: Sampling Noise or Policy Specialization?</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">Pick the best of five 7B vision-language policies per problem and you look 0.113 better. Shuffling stored outcomes across policies reproduces 0.096 of that.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2609.32996" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/oracle-gaps" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="oracle">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-streamdet" data-kind="peer" data-topic="video" data-reveal>
+            <div class="pub-venue"><span class="venue is-acc">AAAI 2027</span><span class="venue-note">Accepted</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2607.19476" target="_blank" rel="noopener">Detect Early, Escalate Rarely: Anytime Detection of AI-Generated Video from the Compressed Bitstream</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">Detection is deployed online, so score clips as they stream. Reading the codec&rsquo;s motion field is a parse, not a forward pass: five orders of magnitude less compute than a pixel CNN, on CPU, with an anytime-valid threshold.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2607.19476" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/streamdet" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="streamdet">BibTeX</button></p>
+            </div>
+          </li>
+        </ol>
+      </div>
 
-      <article class="plate" data-kind="preprint">
-        <p class="featured-kicker">PLATE&nbsp;II&nbsp;·&nbsp;VIDEO</p>
-        <h3 class="featured-title"><a href="https://arxiv.org/abs/2606.31004" target="_blank" rel="noopener">Auditing
-          Generalization in AI-Generated Video Detection: The VidAudit Toolkit</a></h3>
-        <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, Z.&nbsp;Lu, M.&nbsp;M.&nbsp;Dalkilic,
-          H.&nbsp;Kurban</p>
-        <p class="featured-gloss">Do deepfake detectors generalize, or merely memorize their training set? A
-          six-control audit protocol that tells the difference, released as an open toolkit, leaderboard, and
-          model zoo.</p>
-        <p class="entry-links">
-          <a href="https://arxiv.org/abs/2606.31004" target="_blank" rel="noopener">ARXIV&nbsp;↗</a>
-          <a href="https://github.com/KurbanIntelligenceLab/vidaudit" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-          <button class="bibtex-btn" type="button" data-bib="vidaudit2026">BIBTEX</button>
-        </p>
-        <figure class="fig plate-fig">
-          <svg viewBox="0 0 300 130" role="img" aria-label="An audit grid: three detectors against six controls, marked pass or fail; one control column is highlighted.">
-            <!-- grid: 6 controls x 3 detectors -->
-            <g stroke="var(--ink-hairline-solid)" stroke-width="1" fill="none">
-              <rect x="52" y="18" width="216" height="84"/>
-              <path d="M 52 46 H 268 M 52 74 H 268"/>
-              <path d="M 88 18 V 102 M 124 18 V 102 M 160 18 V 102 M 196 18 V 102 M 232 18 V 102"/>
-            </g>
-            <!-- control labels -->
-            <g class="fig-t" text-anchor="middle">
-              <text x="70"  y="114">C1</text><text x="106" y="114">C2</text><text x="142" y="114">C3</text>
-              <text x="178" y="114">C4</text><text x="214" y="114">C5</text>
-            </g>
-            <text x="250" y="114" text-anchor="middle" class="fig-t" fill="var(--rubric-small)">C6</text>
-            <!-- detector labels -->
-            <g class="fig-t" text-anchor="end">
-              <text x="44" y="36">D1</text><text x="44" y="64">D2</text><text x="44" y="92">D3</text>
-            </g>
-            <!-- marks: filled = pass, open = fail; the highlighted control exposes failure -->
-            <g fill="var(--ink)">
-              <circle cx="70" cy="32" r="3.4"/><circle cx="106" cy="32" r="3.4"/><circle cx="142" cy="32" r="3.4"/>
-              <circle cx="178" cy="32" r="3.4"/><circle cx="214" cy="32" r="3.4"/>
-              <circle cx="70" cy="60" r="3.4"/><circle cx="106" cy="60" r="3.4"/>
-              <circle cx="178" cy="60" r="3.4"/>
-              <circle cx="70" cy="88" r="3.4"/><circle cx="142" cy="88" r="3.4"/><circle cx="214" cy="88" r="3.4"/>
-            </g>
-            <g fill="none" stroke="var(--ink-hairline-solid)" stroke-width="1.2">
-              <circle cx="142" cy="60" r="3.4"/><circle cx="214" cy="60" r="3.4"/>
-              <circle cx="106" cy="88" r="3.4"/><circle cx="178" cy="88" r="3.4"/>
-            </g>
-            <g fill="none" stroke="var(--rubric)" stroke-width="1.4">
-              <circle cx="250" cy="32" r="3.4"/><circle cx="250" cy="60" r="3.4"/><circle cx="250" cy="88" r="3.4"/>
-            </g>
-          </svg>
-          <figcaption><span class="fig-label">FIG.&nbsp;3.</span> Six controls for one question: does the detector
-            generalize?</figcaption>
-        </figure>
-      </article>
+      <!-- ── 2026 ── -->
+      <div class="year-group" data-year>
+        <h3 class="year" data-reveal>2026</h3>
+        <ol class="pubs">
+          <li class="pub" id="p-phantom" data-kind="preprint" data-topic="video" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2612.06432" target="_blank" rel="noopener">Phantom Robustness: Gradient Evaluations Give False Assurance for Motion-Vector Detectors of AI-Generated Video</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Elham Buxton, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">The standard gradient attack says half of flagged clips survive a one-gray-level change. Attacks that skip the codec proxy leave none. A robustness number is only as good as the proxy&rsquo;s direction.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2612.06432" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/phantom" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="phantom">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-civic" data-kind="preprint" data-topic="video" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2611.29766" target="_blank" rel="noopener">CivicBench: Robust Detection of AI-Generated Political Video</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Elham Buxton, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">10,800 generated clips of invented politicians, every one attackable, to hide a fake or frame a real clip. Published detectors reach at most .781 AUC; Tau-Anchor reaches .941 and keeps its false alarms in check under attack.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2611.29766" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/CivicBench" target="_blank" rel="noopener">Code &amp; data</a><button type="button" class="bib" data-bib="civic">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-alias" data-kind="preprint" data-topic="eval" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2609.33003" target="_blank" rel="noopener">Certified Interface Aliases: Exact Collisions in Vision-Language Preprocessing, and When They Exist</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Elham Buxton, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">Two images with opposite answers that become bit-identical after resizing. No verifier can tell them apart, and a lattice criterion certifies, from the resize settings alone, when such pairs exist.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2609.33003" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/aliasforge" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="alias">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-retrieval" data-kind="preprint" data-topic="seq eval" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2609.20193" target="_blank" rel="noopener">When Does Retrieval Help Time-Series Forecasting?</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Elham Buxton, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">The benefit belongs to the operating point, not the plug-in. With a short window, simply repeating the last period beats six standard backbones on four of seven benchmarks.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2609.20193" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/retrieval-regime" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="retrieval">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-spectrum" data-kind="preprint" data-topic="seq eval" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2607.13006" target="_blank" rel="noopener">The Spectrum Is Not Enough: When Context Helps Time-Series Forecasting</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">Any predictability index built from the power spectrum is blind to what retrieval and foundation models add. An impossibility result, surrogate pairs that isolate it, and a label-free diagnostic.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2607.13006" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/SINE" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="spectrum">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-corpus" data-kind="preprint" data-topic="video eval" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2606.31004" target="_blank" rel="noopener">Where the Real Clips Came From: Corpus Identity in AI-Generated Video Detection</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Zhihe Lu, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">Counting a file&rsquo;s frame types separates real from generated at AUC 0.999 on GenVidBench, without looking at a pixel. The VidAudit toolkit measures how much of a score is really the origin corpus.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2606.31004" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/vidaudit" target="_blank" rel="noopener">VidAudit</a><button type="button" class="bib" data-bib="corpus">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-lgq" data-kind="preprint" data-topic="video" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2602.16086" target="_blank" rel="noopener">LGQ: Learnable Geometric Quantization for Image Tokenization</a></h4>
+              <p class="pub-authors">Idil Bilge Altun, <b>Mert Onur Cakiroglu</b>, Elham Buxton, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">A learnable codebook that does not collapse, with no EMA or resets: best reconstruction FID at K&nbsp;=&nbsp;16,384 and 100% codebook use up to K&nbsp;=&nbsp;65,536.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2602.16086" target="_blank" rel="noopener">arXiv</a><button type="button" class="bib" data-bib="lgq">BibTeX</button></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ── 2025 ── -->
+      <div class="year-group" data-year>
+        <h3 class="year" data-reveal>2025</h3>
+        <ol class="pubs">
+          <li class="pub" id="p-temporal" data-kind="preprint" data-topic="video" data-reveal>
+            <div class="pub-venue"><span class="venue">Preprint</span><span class="venue-note">Under review</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2511.13897" target="_blank" rel="noopener">Temporal Realism Evaluation of Generated Videos Using Compressed-Domain Motion Vectors</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Idil Bilge Altun, Zhihe Lu, Mehmet M. Dalkilic, Hasan Kurban</p>
+              <p class="pub-gloss">Generated video looks right frame by frame. Its motion vectors disagree, and say how.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2511.13897" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/Motion-Vector-Learning" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="temporal">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-oajpe" data-kind="peer" data-topic="seq" data-reveal>
+            <div class="pub-venue"><span class="venue is-pub">IEEE OAJPE</span><span class="venue-note">Journal</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://doi.org/10.1109/OAJPE.2025.3615513" target="_blank" rel="noopener">An Extended Frequency-Improved Legendre Memory Model for Enhanced Long-Term Electricity Load Forecasting</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Idil Bilge Altun, Shahriar Rahman Fahim, Hasan Kurban, Mehmet M. Dalkilic, Rachad Atat, Abdulrahman Takiddin, Erchin Serpedin</p>
+              <p class="pub-venue-full"><em>IEEE Open Access Journal of Power and Energy</em>, 12, 691–701</p>
+              <p class="pub-links"><a href="https://doi.org/10.1109/OAJPE.2025.3615513" target="_blank" rel="noopener">DOI</a><button type="button" class="bib" data-bib="oajpe">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-dragon" data-kind="peer" data-topic="seq" data-reveal>
+            <div class="pub-venue"><span class="venue is-pub">ICML 2025</span><span class="venue-note">Workshop</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://arxiv.org/abs/2505.22768" target="_blank" rel="noopener">Multivariate de Bruijn Graphs: A Symbolic Graph Framework for Time Series Forecasting</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Idil Bilge Altun, Mehmet M. Dalkilic, Elham Buxton, Hasan Kurban</p>
+              <p class="pub-venue-full"><em>ICML 2025 Workshop on Foundation Models for Structured Data</em>, Vancouver</p>
+              <p class="pub-gloss">DRAGON: forecasting that reads a time series the way genomics reads a genome.</p>
+              <p class="pub-links"><a href="https://arxiv.org/abs/2505.22768" target="_blank" rel="noopener">arXiv</a><a href="https://github.com/KurbanIntelligenceLab/MultdBG-Time-Series-Library" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="dragon">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-access" data-kind="peer" data-topic="seq" data-reveal>
+            <div class="pub-venue"><span class="venue is-pub">IEEE Access</span><span class="venue-note">Journal</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://doi.org/10.1109/ACCESS.2025.3588507" target="_blank" rel="noopener">A Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting Using TimesNet</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Hasan Kurban, Elham Buxton, Mehmet M. Dalkilic</p>
+              <p class="pub-venue-full"><em>IEEE Access</em>, 13, 123182–123198</p>
+              <p class="pub-links"><a href="https://doi.org/10.1109/ACCESS.2025.3588507" target="_blank" rel="noopener">DOI</a><a href="https://github.com/KurbanIntelligenceLab/dBGTime-Series-Library" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="access">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-isscs" data-kind="peer" data-topic="seq" data-reveal>
+            <div class="pub-venue"><span class="venue is-pub">ISSCS 2025</span><span class="venue-note">Conference</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://doi.org/10.1109/ISSCS66034.2025.11105646" target="_blank" rel="noopener">De Bruijn Graph-Enhanced Time Series Models for Electricity Load Forecasting</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Idil Bilge Altun, Shahriar Rahman Fahim, Hasan Kurban, Mehmet M. Dalkilic, Rachad Atat, Abdulrahman Takiddin, Erchin Serpedin, Khalid Qaraqe</p>
+              <p class="pub-venue-full"><em>International Symposium on Signals, Circuits and Systems</em>, Iasi, Romania</p>
+              <p class="pub-links"><a href="https://doi.org/10.1109/ISSCS66034.2025.11105646" target="_blank" rel="noopener">DOI</a><a href="https://github.com/KurbanIntelligenceLab/dBG-Power-Grid-Timesnet" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="isscs">BibTeX</button></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- ── 2024 ── -->
+      <div class="year-group" data-year>
+        <h3 class="year" data-reveal>2024</h3>
+        <ol class="pubs">
+          <li class="pub" id="p-scirep" data-kind="peer" data-topic="seq" data-reveal>
+            <div class="pub-venue"><span class="venue is-pub">Sci. Reports</span><span class="venue-note">Journal</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://doi.org/10.1038/s41598-024-82649-4" target="_blank" rel="noopener">A Reinforcement Learning Approach to Effective Forecasting of Pediatric Hypoglycemia in Diabetes I Patients Using an Extended de Bruijn Graph</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Hasan Kurban, Lilia Aljihmani, Khalid Qaraqe, Goran Petrovski, Mehmet M. Dalkilic</p>
+              <p class="pub-venue-full"><em>Scientific Reports</em>, 14, 31251 · with clinicians at Sidra Medicine</p>
+              <p class="pub-gloss">Can a graph of three-letter words see a hypoglycemic event coming? With the right rewards, yes.</p>
+              <p class="pub-links"><a href="https://doi.org/10.1038/s41598-024-82649-4" target="_blank" rel="noopener">DOI</a><a href="https://github.com/KurbanIntelligenceLab/dBG-Hypoglycemia-Forecast" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="scirep">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-mlst" data-kind="peer" data-topic="seq" data-reveal>
+            <div class="pub-venue"><span class="venue is-pub">MLST</span><span class="venue-note">Journal</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://doi.org/10.1088/2632-2153/ad5fde" target="_blank" rel="noopener">An Extended de Bruijn Graph for Feature Engineering Over Biological Sequential Data</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Hasan Kurban, Parichit Sharma, M. Oguzhan Kulekci, Elham K. Buxton, Maryam Raeeszadeh-Sarmazdeh, Mehmet M. Dalkilic</p>
+              <p class="pub-venue-full"><em>Machine Learning: Science and Technology</em>, 5(3), 035020</p>
+              <p class="pub-gloss">Proteins are sentences; k-mers are the words; the graph is the grammar.</p>
+              <p class="pub-links"><a href="https://doi.org/10.1088/2632-2153/ad5fde" target="_blank" rel="noopener">DOI</a><a href="https://github.com/parichit/DebruijnGraph_Classification" target="_blank" rel="noopener">Code</a><button type="button" class="bib" data-bib="mlst">BibTeX</button></p>
+            </div>
+          </li>
+          <li class="pub" id="p-dsaa" data-kind="peer" data-topic="seq" data-reveal>
+            <div class="pub-venue"><span class="venue is-pub">IEEE DSAA</span><span class="venue-note">Extended abstract</span></div>
+            <div class="pub-main">
+              <h4 class="pub-title"><a href="https://doi.org/10.1109/DSAA61799.2024.10722826" target="_blank" rel="noopener">A Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting Using TimesNet (Extended Abstract)</a></h4>
+              <p class="pub-authors"><b>Mert Onur Cakiroglu</b>, Hasan Kurban, Elham K. Buxton, Mehmet M. Dalkilic</p>
+              <p class="pub-venue-full"><em>IEEE International Conference on Data Science and Advanced Analytics</em>, San Diego</p>
+              <p class="pub-links"><a href="https://doi.org/10.1109/DSAA61799.2024.10722826" target="_blank" rel="noopener">DOI</a><button type="button" class="bib" data-bib="dsaa">BibTeX</button></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <p class="pub-empty" id="pub-empty" hidden>Nothing matches both filters. Try another topic.</p>
     </div>
-
-    <!-- Filter rail -->
-    <div class="filter-rail reveal" role="toolbar" aria-label="Filter publications">
-      <button class="filter-btn is-active" data-filter="all" type="button">[&nbsp;ALL&nbsp;<span class="f-count">11</span>&nbsp;]</button>
-      <button class="filter-btn" data-filter="journal" type="button">[&nbsp;JOURNALS&nbsp;<span class="f-count">4</span>&nbsp;]</button>
-      <button class="filter-btn" data-filter="conference" type="button">[&nbsp;CONFERENCES&nbsp;<span class="f-count">3</span>&nbsp;]</button>
-      <button class="filter-btn" data-filter="preprint" type="button">[&nbsp;PREPRINTS&nbsp;<span class="f-count">4</span>&nbsp;]</button>
-    </div>
-
-    <ol class="refs" id="refs-list">
-
-      <li class="ref reveal" data-kind="preprint">
-        <span class="ref-no">[1]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://arxiv.org/abs/2607.13006" target="_blank" rel="noopener">The
-            Spectrum Is Not Enough: When Context Helps Time-Series Forecasting</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, M.&nbsp;Dalkilic, H.&nbsp;Kurban</p>
-          <p class="ref-venue"><em>arXiv:2607.13006</em>, 2026 <span class="tag">[PREPRINT]</span></p>
-          <p class="entry-links">
-            <a href="https://arxiv.org/abs/2607.13006" target="_blank" rel="noopener">ARXIV&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/SINE" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="spectrum2026">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">When does a forecaster need more than frequencies? A study of what context actually
-          buys a time-series model.</span>
-      </li>
-
-      <li class="ref reveal" data-kind="preprint">
-        <span class="ref-no">[2]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://arxiv.org/abs/2606.31004" target="_blank" rel="noopener">Auditing
-            Generalization in AI-Generated Video Detection: A Six-Control Protocol and the VidAudit Toolkit</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, Z.&nbsp;Lu, M.&nbsp;M.&nbsp;Dalkilic,
-            H.&nbsp;Kurban</p>
-          <p class="ref-venue"><em>arXiv:2606.31004</em>, 2026 <span class="tag">[PREPRINT]</span></p>
-          <p class="entry-links">
-            <a href="https://arxiv.org/abs/2606.31004" target="_blank" rel="noopener">ARXIV&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/vidaudit" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="vidaudit2026">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">Do deepfake detectors generalize, or memorize? Six controls that tell the
-          difference.</span>
-      </li>
-
-      <li class="ref reveal" data-kind="preprint">
-        <span class="ref-no">[3]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://arxiv.org/abs/2602.16086" target="_blank" rel="noopener">LGQ:
-            Learnable Geometric Quantization for Image Tokenization</a></h3>
-          <p class="entry-authors">I.&nbsp;B.&nbsp;Altun, <strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>,
-            E.&nbsp;Buxton, M.&nbsp;Dalkilic, H.&nbsp;Kurban</p>
-          <p class="ref-venue"><em>arXiv:2602.16086</em>, 2026 <span class="tag">[PREPRINT]</span></p>
-          <p class="entry-links">
-            <a href="https://arxiv.org/abs/2602.16086" target="_blank" rel="noopener">ARXIV&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/LGQ" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="lgq2026">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">Image tokenizers whose codebooks learn their own geometry.</span>
-      </li>
-
-      <li class="ref reveal" data-kind="preprint">
-        <span class="ref-no">[4]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://arxiv.org/abs/2511.13897" target="_blank" rel="noopener">Temporal
-            Realism Evaluation of Generated Videos Using Compressed-Domain Motion Vectors</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, I.&nbsp;B.&nbsp;Altun, Z.&nbsp;Lu,
-            M.&nbsp;Dalkilic, H.&nbsp;Kurban</p>
-          <p class="ref-venue"><em>arXiv:2511.13897</em>, 2025 <span class="tag">[PREPRINT&nbsp;·&nbsp;IN&nbsp;SUBMISSION]</span></p>
-          <p class="entry-links">
-            <a href="https://arxiv.org/abs/2511.13897" target="_blank" rel="noopener">ARXIV&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/Motion-Vector-Learning" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="temporal2025">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">AI video looks right frame by frame. But does it move right? The motion vectors
-          already know.</span>
-      </li>
-
-      <li class="ref reveal" data-kind="journal">
-        <span class="ref-no">[5]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://doi.org/10.1109/OAJPE.2025.3615513" target="_blank" rel="noopener">An
-            Extended Frequency-Improved Legendre Memory Model for Enhanced Long-Term Electricity Load
-            Forecasting</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, I.&nbsp;B.&nbsp;Altun,
-            S.&nbsp;R.&nbsp;Fahim, H.&nbsp;Kurban, M.&nbsp;Dalkilic, R.&nbsp;Atat, A.&nbsp;Takiddin,
-            E.&nbsp;Serpedin</p>
-          <p class="ref-venue"><em>IEEE Open Access Journal of Power and Energy</em>, 12, 691–701, 2025
-            <span class="tag">[JOURNAL]</span></p>
-          <p class="entry-links">
-            <a href="https://doi.org/10.1109/OAJPE.2025.3615513" target="_blank" rel="noopener">DOI&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="legendre2025">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">Long-horizon grid forecasting with a memory that thinks in Legendre
-          polynomials.</span>
-      </li>
-
-      <li class="ref reveal is-flagship" data-kind="conference">
-        <span class="ref-no">[6]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://arxiv.org/abs/2505.22768" target="_blank" rel="noopener">Multivariate
-            de Bruijn Graphs: A Symbolic Graph Framework for Time Series Forecasting</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, I.&nbsp;B.&nbsp;Altun,
-            M.&nbsp;Dalkilic, E.&nbsp;Buxton, H.&nbsp;Kurban</p>
-          <p class="ref-venue"><em>ICML 2025</em>, 1st Workshop on Foundation Models for Structured Data, Vancouver,
-            2025 <span class="tag tag-rubric">[ICML&nbsp;WORKSHOP]</span></p>
-          <p class="entry-links">
-            <a href="https://arxiv.org/abs/2505.22768" target="_blank" rel="noopener">ARXIV&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/MultdBG-Time-Series-Library" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="dragon2025">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">DRAGON: forecasting that reads a time series the way genomics reads a genome.</span>
-      </li>
-
-      <li class="ref reveal" data-kind="journal">
-        <span class="ref-no">[7]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://doi.org/10.1109/ACCESS.2025.3588507" target="_blank" rel="noopener">A
-            Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting Using
-            TimesNet</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, H.&nbsp;Kurban, E.&nbsp;Buxton,
-            M.&nbsp;Dalkilic</p>
-          <p class="ref-venue"><em>IEEE Access</em>, 13, 123182–123198, 2025 <span class="tag">[JOURNAL]</span></p>
-          <p class="entry-links">
-            <a href="https://doi.org/10.1109/ACCESS.2025.3588507" target="_blank" rel="noopener">DOI&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/dBGTime-Series-Library" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="timesnet2025">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">Discretize, graph, forecast: teaching TimesNet to read symbols.</span>
-      </li>
-
-      <li class="ref reveal" data-kind="conference">
-        <span class="ref-no">[8]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://doi.org/10.1109/ISSCS66034.2025.11105646" target="_blank" rel="noopener">De
-            Bruijn Graph-Enhanced Time Series Models for Electricity Load Forecasting</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, I.&nbsp;B.&nbsp;Altun,
-            S.&nbsp;R.&nbsp;Fahim, H.&nbsp;Kurban, M.&nbsp;M.&nbsp;Dalkilic, R.&nbsp;Atat</p>
-          <p class="ref-venue"><em>International Symposium on Signals, Circuits and Systems (ISSCS)</em>, Iasi,
-            Romania, pp. 1–4, 2025 <span class="tag">[CONFERENCE]</span></p>
-          <p class="entry-links">
-            <a href="https://doi.org/10.1109/ISSCS66034.2025.11105646" target="_blank" rel="noopener">DOI&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/dBG-Power-Grid-Timesnet" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="isscs2025">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">The power grid is a sequence too.</span>
-      </li>
-
-      <li class="ref reveal is-flagship" data-kind="journal">
-        <span class="ref-no">[9]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://doi.org/10.1038/s41598-024-82649-4" target="_blank" rel="noopener">A
-            Reinforcement Learning Approach to Effective Forecasting of Pediatric Hypoglycemia in Diabetes I Patients
-            Using an Extended de Bruijn Graph</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, H.&nbsp;Kurban, L.&nbsp;Aljihmani,
-            K.&nbsp;Qaraqe, G.&nbsp;Petrovski, M.&nbsp;M.&nbsp;Dalkilic</p>
-          <p class="ref-venue"><em>Scientific Reports</em>, 14, 31251, 2024
-            <span class="tag tag-rubric">[NATURE&nbsp;PORTFOLIO]</span>
-            <span class="tag">[CLINICAL&nbsp;COLLABORATION]</span></p>
-          <p class="entry-links">
-            <a href="https://doi.org/10.1038/s41598-024-82649-4" target="_blank" rel="noopener">DOI&nbsp;↗</a>
-            <a href="https://github.com/KurbanIntelligenceLab/dBG-Hypoglycemia-Forecast" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="hypo2024">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">Can a graph of three-letter words see a hypoglycemic event coming? With the right
-          rewards, yes.</span>
-      </li>
-
-      <li class="ref reveal is-flagship" data-kind="journal">
-        <span class="ref-no">[10]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://doi.org/10.1088/2632-2153/ad5fde" target="_blank" rel="noopener">An
-            Extended de Bruijn Graph for Feature Engineering Over Biological Sequential Data</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, H.&nbsp;Kurban, P.&nbsp;Sharma,
-            M.&nbsp;O.&nbsp;Kulekci, E.&nbsp;K.&nbsp;Buxton, M.&nbsp;Raeeszadeh-Sarmazdeh,
-            M.&nbsp;M.&nbsp;Dalkilic</p>
-          <p class="ref-venue"><em>Machine Learning: Science and Technology</em>, 5(3), 035020, 2024
-            <span class="tag tag-rubric">[IF&nbsp;6.8]</span> <span class="tag">[OPEN&nbsp;ACCESS]</span></p>
-          <p class="entry-links">
-            <a href="https://doi.org/10.1088/2632-2153/ad5fde" target="_blank" rel="noopener">DOI&nbsp;↗</a>
-            <a href="https://github.com/parichit/DebruijnGraph_Classification" target="_blank" rel="noopener">CODE&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="mlst2024">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">Proteins are sentences; k-mers are the words; the graph is the grammar.</span>
-      </li>
-
-      <li class="ref reveal" data-kind="conference">
-        <span class="ref-no">[11]</span>
-        <div class="ref-body">
-          <h3 class="ref-title"><a href="https://doi.org/10.1109/DSAA61799.2024.10722826" target="_blank" rel="noopener">A
-            Novel Discrete Time Series Representation with De Bruijn Graphs for Enhanced Forecasting Using TimesNet
-            (Extended Abstract)</a></h3>
-          <p class="entry-authors"><strong>M.&nbsp;O.&nbsp;Cakiroglu</strong>, H.&nbsp;Kurban,
-            E.&nbsp;K.&nbsp;Buxton, M.&nbsp;Dalkilic</p>
-          <p class="ref-venue"><em>IEEE International Conference on Data Science and Advanced Analytics (DSAA)</em>,
-            San Diego, pp. 1–3, 2024 <span class="tag">[EXTENDED&nbsp;ABSTRACT]</span></p>
-          <p class="entry-links">
-            <a href="https://doi.org/10.1109/DSAA61799.2024.10722826" target="_blank" rel="noopener">DOI&nbsp;↗</a>
-            <button class="bibtex-btn" type="button" data-bib="dsaa2024">BIBTEX</button>
-          </p>
-        </div>
-        <span class="ref-gloss">The three-page overture to the IEEE Access paper.</span>
-      </li>
-
-    </ol>
-
-    <footer class="page-footer"><span class="pf-num">3</span></footer>
   </div>
 </section>
 
-<!-- ═══════════════ 03 · FIGURES ═══════════════ -->
-<section class="section" id="figures">
-  <div class="manuscript">
-    <header class="section-head">
-      <span class="section-no" data-spine-node="03">03</span>
-      <h2 class="section-title">Figures</h2>
-      <span class="section-sub">THE&nbsp;RESEARCH&nbsp;PROGRAM</span>
-    </header>
-
-    <figure class="fig fig-pipeline reveal">
-      <svg viewBox="0 0 880 150" role="img" aria-label="Pipeline: a continuous sequence becomes a symbolic graph, the graph becomes features, the features become a forecast.">
-        <defs>
-          <marker id="arr-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-            <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="var(--ink-muted)" stroke-width="1.2"/>
-          </marker>
-        </defs>
-        <!-- 1: sequence -->
-        <g>
-          <path d="M 30 84 C 50 40, 66 122, 86 76 S 120 44, 138 86 S 168 116, 186 70" fill="none"
-                stroke="var(--ink)" stroke-width="1.5"/>
-          <text class="fig-t" x="108" y="132" text-anchor="middle">SEQUENCE</text>
-        </g>
-        <path d="M 208 78 L 248 78" fill="none" stroke="var(--ink-muted)" stroke-width="1" marker-end="url(#arr-flow)"/>
-        <!-- 2: graph -->
-        <g>
-          <g fill="none" stroke="var(--ink)" stroke-width="1.2">
-            <path d="M 292 58 L 336 44"/><path d="M 336 44 L 372 70"/><path d="M 372 70 L 340 98"/>
-            <path d="M 340 98 L 296 88"/><path d="M 296 88 L 292 58"/><path d="M 336 44 L 340 98"/>
-          </g>
-          <g fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2">
-            <circle cx="292" cy="58" r="5"/><circle cx="336" cy="44" r="5"/><circle cx="372" cy="70" r="5"/>
-            <circle cx="340" cy="98" r="5"/><circle cx="296" cy="88" r="5"/>
-          </g>
-          <circle cx="372" cy="70" r="5" fill="var(--rubric)" stroke="none"/>
-          <text class="fig-t" x="332" y="132" text-anchor="middle">GRAPH</text>
-        </g>
-        <path d="M 400 78 L 440 78" fill="none" stroke="var(--ink-muted)" stroke-width="1" marker-end="url(#arr-flow)"/>
-        <!-- 3: features -->
-        <g>
-          <g stroke="var(--ink)" stroke-width="1" fill="none">
-            <rect x="478" y="42" width="72" height="64"/>
-            <path d="M 478 58 H 550 M 478 74 H 550 M 478 90 H 550 M 496 42 V 106 M 514 42 V 106 M 532 42 V 106"/>
-          </g>
-          <rect x="514" y="58" width="18" height="16" fill="var(--rubric)" opacity="0.85"/>
-          <text class="fig-t" x="514" y="132" text-anchor="middle">FEATURES</text>
-        </g>
-        <path d="M 572 78 L 612 78" fill="none" stroke="var(--ink-muted)" stroke-width="1" marker-end="url(#arr-flow)"/>
-        <!-- 4: forecast -->
-        <g>
-          <path d="M 650 96 C 680 92, 700 68, 724 60" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
-          <path d="M 724 60 C 748 54, 776 44, 800 40" fill="none" stroke="var(--rubric)" stroke-width="1.5"
-                stroke-dasharray="4 4"/>
-          <circle cx="724" cy="60" r="3.5" fill="var(--rubric)"/>
-          <text class="fig-t" x="726" y="132" text-anchor="middle">FORECAST</text>
-        </g>
-      </svg>
-      <figcaption><span class="fig-label">FIG.&nbsp;4.</span> The research program in one line: sequences become
-        graphs; graphs become features; features become forecasts.</figcaption>
-    </figure>
-
-    <div class="threads">
-      <article class="thread reveal">
-        <p class="thread-no">I.</p>
-        <h3 class="thread-title">Video, read from the codec</h3>
-        <p class="thread-body">Most video models decode every frame and start from pixels. The compressed stream
-          already contains a physics report: motion vectors, block by block. This thread builds evaluation and
-          detection methods that read it directly, from temporal-realism scoring of generated video to
-          generalization audits for deepfake detectors, with self-supervised and federated learning that never
-          leaves the compressed domain.</p>
-        <p class="thread-refs">REFS&nbsp;[2]&nbsp;[4]</p>
-      </article>
-
-      <article class="thread reveal">
-        <p class="thread-no">II.</p>
-        <h3 class="thread-title">Time series as symbolic sequences</h3>
-        <p class="thread-body">Discretize a continuous signal and it becomes a string; string algorithms then apply.
-          The DRAGON encoder maps multivariate series onto de Bruijn graphs, recovering long-range context through
-          graph attention and improving forecasts of electricity demand, long-horizon grid load, and beyond.</p>
-        <p class="thread-refs">REFS&nbsp;[1]&nbsp;[5]&nbsp;[6]&nbsp;[7]&nbsp;[8]</p>
-      </article>
-
-      <article class="thread reveal">
-        <p class="thread-no">III.</p>
-        <h3 class="thread-title">Sequences that keep people well</h3>
-        <p class="thread-body">The same graphs that assemble genomes can watch a glucose trace. With clinicians at
-          Sidra Medicine, this thread forecast pediatric hypoglycemia with reinforcement learning over extended de
-          Bruijn graphs, and engineered protein-classification features from sequence structure alone.</p>
-        <p class="thread-refs">REFS&nbsp;[9]&nbsp;[10]</p>
-      </article>
-    </div>
-
-    <footer class="page-footer"><span class="pf-num">4</span></footer>
-  </div>
-</section>
-
-<!-- ═══════════════ 04 · TEACHING & APPOINTMENTS ═══════════════ -->
+<!-- ═══════════════ 05 · TEACHING & RECORD ═══════════════ -->
 <section class="section" id="teaching">
-  <div class="manuscript">
-    <header class="section-head">
-      <span class="section-no" data-spine-node="04">04</span>
-      <h2 class="section-title">Teaching &amp; Appointments</h2>
-      <span class="section-sub">THE&nbsp;ACADEMIC&nbsp;RECORD</span>
+  <div class="wrap section-grid">
+    <header class="section-label" data-reveal>
+      <span class="sl-no">05</span>
+      <h2 class="sl-title">Teaching &amp; Record</h2>
     </header>
 
-    <div class="record">
-      <div class="record-group reveal">
-        <h3 class="record-label">EDUCATION</h3>
-        <dl class="record-list">
-          <div class="record-item">
-            <dt>2023–</dt>
-            <dd><strong>Ph.D., Computer Science</strong> · Indiana University Bloomington, Luddy School of
-              Informatics, Computing, and Engineering<br/>
-              <span class="record-note">Advisor: Prof. Mehmet M. Dalkilic · Co-advisor: Dr. Hasan Kurban</span></dd>
-          </div>
-          <div class="record-item">
-            <dt>2017–21</dt>
-            <dd><strong>B.S., Computer Science</strong> · TOBB University of Economics and Technology, Ankara</dd>
-          </div>
+    <div class="section-body record">
+      <div class="record-group" data-reveal>
+        <h3 class="record-k">Education</h3>
+        <dl>
+          <div><dt>2023–</dt><dd><b>Ph.D., Computer Science</b>, Indiana University Bloomington<span>Luddy School of Informatics, Computing, and Engineering · Advisor Prof. Mehmet M. Dalkilic · Co-advisor Dr. Hasan Kurban</span></dd></div>
+          <div><dt>2017–21</dt><dd><b>B.S., Computer Science</b>, TOBB University of Economics and Technology, Ankara</dd></div>
         </dl>
       </div>
-
-      <div class="record-group reveal">
-        <h3 class="record-label">APPOINTMENTS</h3>
-        <dl class="record-list">
-          <div class="record-item">
-            <dt>2024</dt>
-            <dd><strong>Research Associate</strong> · Texas A&amp;M University at Qatar, Doha<br/>
-              <span class="record-note">Self-supervised and federated video learning in the compressed
-                domain</span></dd>
-          </div>
-          <div class="record-item">
-            <dt>2023–</dt>
-            <dd><strong>Student Researcher</strong> · Kurban Intelligence Lab<br/>
-              <span class="record-note">De Bruijn graph representations for time series, clinical forecasting, and
-                video</span></dd>
-          </div>
+      <div class="record-group" data-reveal>
+        <h3 class="record-k">Teaching</h3>
+        <dl>
+          <div><dt>2023–</dt><dd><b>CSCI-C 200, Introduction to Computers and Programming</b><span>Associate Instructor, with Prof. Mehmet M. Dalkilic</span></dd></div>
+          <div><dt>2024</dt><dd><b>CSCI-B 657, Computer Vision</b><span>Associate Instructor, with Prof. David Crandall</span></dd></div>
         </dl>
       </div>
-
-      <div class="record-group reveal">
-        <h3 class="record-label">TEACHING</h3>
-        <dl class="record-list">
-          <div class="record-item">
-            <dt>2023–</dt>
-            <dd><strong>CSCI-C 200 · Introduction to Computers and Programming</strong> · Associate Instructor<br/>
-              <span class="record-note">with Prof. Mehmet M. Dalkilic</span></dd>
-          </div>
-          <div class="record-item">
-            <dt>2024</dt>
-            <dd><strong>CSCI-B 657 · Computer Vision</strong> · Associate Instructor<br/>
-              <span class="record-note">with Prof. David Crandall</span></dd>
-          </div>
+      <div class="record-group" data-reveal>
+        <h3 class="record-k">Research</h3>
+        <dl>
+          <div><dt>2023–</dt><dd><b>Graduate Researcher</b>, Kurban Intelligence Lab<span>Video forensics from the codec, evaluation methodology, de Bruijn graph sequence models</span></dd></div>
+          <div><dt>2024</dt><dd><b>Research Associate</b>, Texas A&amp;M University at Qatar, Doha<span>Self-supervised and federated video learning in the compressed domain</span></dd></div>
         </dl>
       </div>
-
-      <div class="record-group reveal">
-        <h3 class="record-label">RECOGNITION</h3>
-        <dl class="record-list">
-          <div class="record-item">
-            <dt>2023</dt>
-            <dd><strong>Luddy Doctoral Associate Instructor Fellowship</strong> · Luddy School of Informatics,
-              Computing, and Engineering</dd>
-          </div>
+      <div class="record-group" data-reveal>
+        <h3 class="record-k">Industry &amp; recognition</h3>
+        <dl>
+          <div><dt>2021–23</dt><dd><b>Full-Stack Software Developer</b>, Innova IT Solutions<span>Built <a class="ilink" href="https://www.innova.com.tr/en/centralized-fault-management-system-mars" target="_blank" rel="noopener">MARS</a>, centralized fault management for national telecom networks</span></dd></div>
+          <div><dt>2023</dt><dd><b>Luddy Doctoral Associate Instructor Fellowship</b><span>Luddy School of Informatics, Computing, and Engineering</span></dd></div>
         </dl>
       </div>
-    </div>
-
-    <footer class="page-footer"><span class="pf-num">5</span></footer>
-  </div>
-</section>
-
-<!-- ═══════════════ 05 · PRIOR ART ═══════════════ -->
-<section class="section" id="prior-art">
-  <div class="manuscript">
-    <header class="section-head">
-      <span class="section-no" data-spine-node="05">05</span>
-      <h2 class="section-title">Prior Art</h2>
-      <span class="section-sub">THE&nbsp;ENGINEERING&nbsp;YEARS,&nbsp;2021–2023</span>
-    </header>
-
-    <div class="section-grid">
-      <div class="section-body">
-        <p class="reveal">Before the doctorate: two years as a full-stack engineer at Innova IT Solutions, building
-          <a class="prose-link" href="https://www.innova.com.tr/en/centralized-fault-management-system-mars"
-             target="_blank" rel="noopener">MARS</a>, a centralized fault-management system for national
-          telecommunication networks with end-to-end detection, diagnosis, and resolution at infrastructure scale.
-          Spring Boot microservices over PL/SQL and MongoDB; React and Vaadin front ends; production deadlines. The
-          research benefits daily: models ship as software, and software is a sequence of decisions too.</p>
-        <p class="tech-tags reveal">SPRING&nbsp;BOOT · MICROSERVICES · PL/SQL · MONGODB · REACT · RESTFUL&nbsp;APIS ·
-          AGILE</p>
-      </div>
-      <aside class="marginalia"></aside>
-    </div>
-
-    <footer class="page-footer"><span class="pf-num">6</span></footer>
-  </div>
-</section>
-
-<!-- ═══════════════ APPENDIX A ═══════════════ -->
-<section class="section section-appendix" id="appendix">
-  <div class="manuscript">
-    <header class="section-head">
-      <span class="section-no">A</span>
-      <h2 class="section-title">Appendix A: On the Electric Guitar</h2>
-      <span class="section-sub">SIGNALS&nbsp;OF&nbsp;ANOTHER&nbsp;KIND</span>
-    </header>
-
-    <div class="section-grid">
-      <div class="section-body">
-        <p class="reveal">Off the record, the author plays electric guitar: one more instrument that turns a
-          continuous signal into something with structure. Six strings, one pickup, and a time series you can
-          actually hear.</p>
-      </div>
-      <aside class="marginalia">
-        <figure class="fig reveal">
-          <svg viewBox="0 0 300 110" role="img" aria-label="A guitar signal: a clean sine wave passes through an amplifier stage and comes out clipped.">
-            <defs>
-              <marker id="arr-amp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                <path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="var(--ink-muted)" stroke-width="1.2"/>
-              </marker>
-            </defs>
-            <!-- clean signal -->
-            <path d="M 14 55 C 24 25, 40 25, 50 55 S 76 85, 86 55 S 112 25, 122 55"
-                  fill="none" stroke="var(--ink)" stroke-width="1.4"/>
-            <!-- the stage -->
-            <path d="M 136 55 L 156 55" fill="none" stroke="var(--ink-muted)" stroke-width="1" marker-end="url(#arr-amp)"/>
-            <rect x="162" y="41" width="28" height="28" fill="none" stroke="var(--ink)" stroke-width="1.2"/>
-            <text class="fig-t" x="176" y="60" text-anchor="middle">&gt;</text>
-            <path d="M 196 55 L 216 55" fill="none" stroke="var(--ink-muted)" stroke-width="1" marker-end="url(#arr-amp)"/>
-            <!-- driven signal: clipped -->
-            <path d="M 224 55 L 227 32 L 244 32 L 250 78 L 267 78 L 273 32 L 286 32 L 289 55"
-                  fill="none" stroke="var(--rubric)" stroke-width="1.5" stroke-linejoin="round"/>
-          </svg>
-          <figcaption><span class="fig-label">FIG.&nbsp;5.</span> A signal of another kind.</figcaption>
-        </figure>
-      </aside>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ═══════════════ COLOPHON ═══════════════ -->
-<footer class="colophon">
-  <div class="manuscript">
-    <div class="double-rule" aria-hidden="true"><span></span><span></span></div>
-
-    <div class="colophon-head">
-      <div class="colophon-lead reveal">
-        <p class="corr-label">ABOUT&nbsp;THE&nbsp;AUTHOR</p>
-        <p class="colophon-note">When the models are training, the author is usually close by with an electric
-          guitar or a cooling cup of coffee, keeping a different kind of signal under observation.</p>
-      </div>
-      <figure class="fig author-plate reveal">
-        <svg viewBox="0 0 300 270" role="img" aria-label="Line drawing seen over the author's shoulder: the author in an office chair working at a desk, a monitor showing a signal trace, a mug.">
-          <!-- floor -->
-          <line class="av-hair" x1="20" y1="248" x2="284" y2="248" stroke-dasharray="2 4"/>
-          <!-- desk (legs meet the apron corners) -->
-          <line class="av-ink" x1="70"  y1="156" x2="70"  y2="248"/>
-          <line class="av-ink" x1="250" y1="156" x2="250" y2="248"/>
-          <line class="av-ink" x1="278" y1="132" x2="278" y2="228"/>
-          <path class="av-ink av-fp" d="M70 150 L250 150 L278 126 L98 126 Z"/>
-          <path class="av-ink" d="M70 150 L70 156 L250 156 L250 150"/>
-          <path class="av-ink" d="M278 126 L278 132 L250 156"/>
-          <!-- monitor (angled toward the person) -->
-          <g transform="rotate(-6 202 88)">
-            <path class="av-ink" d="M202 140 L202 118"/>
-            <ellipse class="av-ink av-fp" cx="202" cy="141" rx="15" ry="3.5"/>
-            <rect class="av-ink av-fp" x="166" y="60" width="74" height="58" rx="3"/>
-            <rect x="171" y="65" width="64" height="48" rx="1.5" fill="var(--paper-recessed)" stroke="var(--ink-hairline-solid)" stroke-width="1"/>
-            <svg x="171" y="65" width="64" height="48" viewBox="0 0 64 48">
-              <line x1="6" y1="24" x2="58" y2="24" stroke="var(--ink-hairline-solid)" stroke-width="0.8" stroke-dasharray="2 3"/>
-              <path class="av-trace" d="M-24 24 q7 -11 14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0 t14 0"/>
-            </svg>
-          </g>
-          <!-- keyboard -->
-          <path class="av-ink av-fp" d="M150 148 L214 148 L228 136 L164 136 Z"/>
-          <path class="av-hair" d="M166 143 h44 M162 146 h48"/>
-          <!-- mug -->
-          <path class="av-ink av-fp" d="M232 142 L250 142 L250 129 L232 129 Z"/>
-          <ellipse class="av-ink av-fp" cx="241" cy="142" rx="9" ry="2.5"/>
-          <path class="av-ink" d="M250 132 q7 1 7 5 t-7 5"/>
-          <!-- author + office chair (foreground, from behind) -->
-          <path class="av-ink av-fp" d="M88 208 L88 164 Q88 150 104 150 L128 150 Q144 150 144 164 L144 208 Z"/>
-          <circle class="av-ink av-fp" cx="116" cy="136" r="15"/>
-          <path class="av-ink av-fp" d="M86 208 L146 208 L152 216 L80 216 Z"/>
-          <path class="av-ink" d="M116 216 L116 238"/>
-          <circle class="av-ink av-fp" cx="116" cy="238" r="3"/>
-          <g class="av-ink">
-            <path d="M116 239 L88 251"/><path d="M116 239 L107 255"/>
-            <path d="M116 239 L125 255"/><path d="M116 239 L146 251"/>
-          </g>
-          <g class="av-ink av-fp">
-            <ellipse cx="87" cy="252" rx="3.4" ry="2.2"/><ellipse cx="106" cy="256" rx="3.4" ry="2.2"/>
-            <ellipse cx="126" cy="256" rx="3.4" ry="2.2"/><ellipse cx="147" cy="252" rx="3.4" ry="2.2"/>
-          </g>
-        </svg>
-        <figcaption><span class="fig-label">FIG.&nbsp;6.</span> The author, at work. A signal under observation.</figcaption>
-      </figure>
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-big" data-reveal>Open to collaborations, questions, and conversations about research.
+      <a class="footer-mail" href="mailto:meocakir@iu.edu">meocakir@iu.edu</a></p>
+    <div class="footer-row" data-reveal>
+      <p>© 2026 Mert Onur Cakiroglu · Bloomington, Indiana</p>
     </div>
-
-    <div class="colophon-grid">
-      <div class="colophon-block">
-        <p class="corr-label">CORRESPONDENCE&nbsp;TO</p>
-        <a class="corr-mail" href="mailto:meocakir@iu.edu">meocakir@iu.edu</a>
-        <p class="colophon-note">The author welcomes correspondence and collaboration.</p>
-      </div>
-      <div class="colophon-block">
-        <p class="corr-label">RECORDS</p>
-        <ul class="corr-links corr-links-row">
-          <li><a href="https://scholar.google.com/citations?user=nwuqlpEAAAAJ" target="_blank" rel="noopener">SCHOLAR</a></li>
-          <li><a href="https://orcid.org/0009-0001-0798-1361" target="_blank" rel="noopener">ORCID</a></li>
-          <li><a href="https://dblp.org/pid/389/3487.html" target="_blank" rel="noopener">DBLP</a></li>
-          <li><a href="https://github.com/Lumpus99" target="_blank" rel="noopener">GITHUB</a></li>
-          <li><a href="https://www.linkedin.com/in/mert-onur-cakiroglu" target="_blank" rel="noopener">LINKEDIN</a></li>
-          <li><a href="MertResume.pdf" download>CV&nbsp;PDF</a></li>
-        </ul>
-      </div>
-      <div class="colophon-block">
-        <p class="corr-label">COLOPHON</p>
-        <p class="colophon-note">Typeset in Fraunces, Newsreader &amp; Fragment Mono. Ink #1E1A15 on Ivory Wove
-          #F7F3EB. Hand-set in HTML &amp; CSS. No frameworks, no trackers. Bloomington, Indiana.</p>
-      </div>
-    </div>
-    <p class="colophon-fine">© MMXXVI&nbsp;·&nbsp;MERT&nbsp;ONUR&nbsp;CAKIROGLU&nbsp;·&nbsp;MERT.IT.COM</p>
   </div>
 </footer>
 
-<div class="copy-toast" id="copy-toast" role="status" aria-live="polite">COPIED&nbsp;✓</div>
+<div class="toast" id="toast" role="status" aria-live="polite">BibTeX copied</div>
+<dialog class="bib-dialog" id="bib-dialog" aria-label="BibTeX entry">
+  <form method="dialog"><p class="card-k">BibTeX · press ⌘C or Ctrl+C to copy</p><pre></pre><button class="chip" type="submit">Close</button></form>
+</dialog>
 
 <script src="script.js"></script>
 </body>
